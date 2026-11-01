@@ -117,7 +117,8 @@ test.describe( 'storage', () => {
 		);
 		expect( htmlA ).toContain( 'window.jaltA11yHead=' );
 		expect( htmlB ).toBe( htmlA );
-		expect( htmlA ).not.toContain( 'data-a11y-size' );
+		// No visitor's setting is rendered onto <html> by the server (the inline CSS names the attributes, which is fine).
+		expect( htmlA ).not.toMatch( /<html[^>]*data-a11y-/ );
 		await a.close();
 		await b.close();
 	} );

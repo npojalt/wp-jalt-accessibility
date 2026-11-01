@@ -32,7 +32,19 @@ test.describe( 'features', () => {
 	} ) => {
 		const clean = watchConsole( page );
 		await page.goto( fixture() );
+		// Theme text sized by a font-size preset (often px or a px clamp()) doubles too.
+		const preset = px( await css( page, 'preset', 'font-size' ) );
 		await choose( page, 'Text size', '200%' );
+		await expect
+			.poll(
+				async () =>
+					Math.round(
+						( px( await css( page, 'preset', 'font-size' ) ) /
+							preset ) *
+							10
+					) / 10
+			)
+			.toBe( 2 );
 		await expect( page.locator( 'html' ) ).toHaveAttribute(
 			'data-a11y-size',
 			'200'
@@ -75,7 +87,10 @@ test.describe( 'features', () => {
 		page,
 	} ) => {
 		await page.goto( fixture() );
+		const panel = page.getByRole( 'dialog', { name: 'Accessibility' } );
 		await choose( page, 'Colours', 'High contrast' );
+		// The low-contrast warning belongs to a custom scheme only.
+		await expect( panel.locator( '.ja11y-warn' ) ).toBeHidden();
 		await expect( page.locator( 'html' ) ).toHaveAttribute(
 			'data-a11y-colour',
 			'highcontrast'

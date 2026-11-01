@@ -26,7 +26,7 @@ JALT Accessibility adds a toolbar that lets every visitor change how the site lo
 * **Text size**: any percentage up to 1000% (steps of 10), with quick picks 100%, 125%, 150%, 200%, 250% and 300%. The whole page scales in proportion, including text given a fixed size in the editor.
 * **Font**: site default; the device's sans-serif, serif and monospace fonts; Atkinson Hyperlegible, Lexend, OpenDyslexic Alta and Comic Neue (included); Japanese UD Gothic, UD Mincho and textbook (device fonts); fonts uploaded by the administrator. Each option is shown in its own font.
 * **Spacing**: line height (0 to 10 in steps of 0.1; paragraph spacing follows it), letter spacing (−5 to 5 em in steps of 0.01 em) and word spacing (−10 to 10 em in steps of 0.02 em). The ranges include the WCAG 1.4.12 values: line height 1.5, letter spacing 0.12 em, word spacing 0.16 em.
-* **Alignment**: site default, left, centre, right, justified (the main content only).
+* **Alignment**: site default, left, centre, right, justified (page text, not the site header, footer or navigation).
 * **Colours**: site default, High contrast, Yellow on black, Black on white, Cream, Dark, the site's own schemes, and Custom (your own background, text and link colours, adjusted to a 7:1 contrast ratio on every surface unless you keep your exact colours).
 * **Line width**: full width, or any width from 1 to 300 characters.
 * **Links**: off, underlined, underline and outline, highlighted.
@@ -71,11 +71,11 @@ Add a custom link to a menu with the URL #jalt-accessibility. The "Accessibility
 
 = My theme uses its own content containers. =
 
-Alignment, line width and read aloud work in the main content area, and some rules apply to authored content (posts, pages, comments and widgets). Developers can change the selectors with the filters jalt_a11y_main_selectors, jalt_a11y_content_selectors and jalt_a11y_exclude_selectors. The theme colour variables a scheme repoints are filterable with jalt_a11y_colour_tokens.
+Read aloud works in the main content area; alignment and line width apply to page text outside the site header, footer and navigation; and some rules apply to authored content (posts, pages, comments and widgets). Developers can change the selectors with the filters jalt_a11y_main_selectors, jalt_a11y_content_selectors and jalt_a11y_exclude_selectors. The theme colour variables a scheme repoints are filterable with jalt_a11y_colour_tokens.
 
 = My theme sets a root font size, such as 62.5%. =
 
-Text size replaces the root font size. For a theme that sets one on the html element, return that percentage from the jalt_a11y_root_font_size filter, so the text size scales it instead.
+Text size scales the root font size and the theme's font-size presets (theme.json), including fixed px and fluid sizes. For a theme that sets one on the html element, return that percentage from the jalt_a11y_root_font_size filter, so the text size scales it instead.
 
 = My theme has its own dark mode. =
 

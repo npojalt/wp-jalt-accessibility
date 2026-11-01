@@ -150,7 +150,43 @@ final class Stylesheet {
 		if ( $root > 0 && 100.0 !== $root ) {
 			$out .= 'html[data-a11y-size]{--a11y-root:' . rtrim( rtrim( sprintf( '%.4F', $root / 100 ), '0' ), '.' ) . '%}';
 		}
-		return $out;
+		return $out . self::preset_size_css();
+	}
+
+	/**
+	 * The theme's font-size presets scaled by the text size. Block themes size text through
+	 * --wp--preset--font-size--* variables, often in px (fluid ones as a clamp() of px bounds and a rem + vw middle),
+	 * which root scaling cannot move. A preset with an absolute length becomes calc(<value> * var(--a11y-size) / 100),
+	 * with its rem lengths first turned into px at 16px each (core's own conversion when it built the clamp()), so
+	 * nothing is scaled twice by the root. A preset in rem or em only already follows the root and is left alone.
+	 *
+	 * @return string
+	 */
+	public static function preset_size_css(): string {
+		if ( ! function_exists( 'wp_get_global_settings' ) || ! function_exists( 'wp_get_typography_font_size_value' ) ) {
+			return '';
+		}
+		$by_slug = array();
+		foreach ( (array) wp_get_global_settings( array( 'typography', 'fontSizes' ) ) as $presets ) {
+			foreach ( (array) $presets as $preset ) {
+				if ( is_array( $preset ) && isset( $preset['slug'], $preset['size'] ) && is_string( $preset['slug'] ) ) {
+					// Later origins (default, theme, custom) override earlier ones, as in core.
+					$by_slug[ _wp_to_kebab_case( $preset['slug'] ) ] = $preset;
+				}
+			}
+		}
+		$css = '';
+		foreach ( $by_slug as $slug => $preset ) {
+			$value = (string) wp_get_typography_font_size_value( $preset );
+			if ( ! preg_match( '/^[a-z0-9-]+$/D', $slug ) || ! preg_match( '/^[0-9a-zA-Z.,()%+*\/\s-]+$/D', $value ) ) {
+				continue;
+			}
+			if ( preg_match( '/(?<![\w.])\d*\.?\d+(px|pt|pc|in|cm|mm|q)\b/i', $value ) ) {
+				$fixed = (string) preg_replace( '/(?<![\w.])(\d*\.?\d+)rem\b/', '($1 * 16px)', $value );
+				$css  .= '--wp--preset--font-size--' . $slug . ':calc(' . $fixed . ' * var(--a11y-size, 100) / 100);';
+			}
+		}
+		return '' !== $css ? 'html[data-a11y-size]{' . $css . '}' : '';
 	}
 
 	/**

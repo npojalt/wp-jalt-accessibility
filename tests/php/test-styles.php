@@ -204,11 +204,90 @@ class Test_Styles extends A11y_TestCase {
 			'--evil'     => 'red',
 		);
 		add_filter( 'jalt_a11y_colour_tokens', $filter );
-		$this->assertSame( '@media (forced-colors: none){html[data-a11y-colour]{--brand:var(--a11y-link);}}', Stylesheet::token_css() );
+		$this->assertStringStartsWith( '@media (forced-colors: none){html[data-a11y-colour]{--brand:var(--a11y-link);}}', Stylesheet::token_css() );
+		$this->assertStringNotContainsString( 'body{', Stylesheet::token_css() );
 		remove_filter( 'jalt_a11y_colour_tokens', $filter );
 		$root = static fn(): float => 62.5;
 		add_filter( 'jalt_a11y_root_font_size', $root );
 		$this->assertStringContainsString( 'html[data-a11y-size]{--a11y-root:0.625%}', Stylesheet::token_css() );
 		remove_filter( 'jalt_a11y_root_font_size', $root );
+	}
+
+	/**
+	 * Font-size presets in absolute units, fluid ones too, scale with the text size; rem presets (which follow the
+	 * root already) do not.
+	 */
+	public function test_preset_sizes(): void {
+		$presets = static function ( WP_Theme_JSON_Data $data ): WP_Theme_JSON_Data {
+			return $data->update_with(
+				array(
+					'version'  => 2,
+					'settings' => array(
+						'typography' => array(
+							'fluid'     => true,
+							'fontSizes' => array(
+								array(
+									'slug'  => 'px-size',
+									'size'  => '20px',
+									'fluid' => false,
+								),
+								array(
+									'slug'  => 'fluid-size',
+									'size'  => '22px',
+									'fluid' => array(
+										'min' => '18px',
+										'max' => '22px',
+									),
+								),
+								array(
+									'slug'  => 'rem-size',
+									'size'  => '1.25rem',
+									'fluid' => false,
+								),
+							),
+						),
+					),
+				)
+			);
+		};
+		add_filter( 'wp_theme_json_data_theme', $presets );
+		wp_clean_theme_json_cache();
+		$css = Stylesheet::preset_size_css();
+		remove_filter( 'wp_theme_json_data_theme', $presets );
+		wp_clean_theme_json_cache();
+
+		$this->assertStringStartsWith( 'html[data-a11y-size]{', $css );
+		$this->assertStringContainsString( '--wp--preset--font-size--px-size:calc(20px * var(--a11y-size, 100) / 100);', $css );
+		$this->assertMatchesRegularExpression( '/--wp--preset--font-size--fluid-size:calc\\(clamp\\(18px, \\([0-9.]+ \\* 16px\\) \\+ [^;]*, 22px\\) \\* var\\(--a11y-size, 100\\) \\/ 100\\);/', $css );
+		$this->assertStringNotContainsString( 'rem', $css, 'rem lengths become px, so the root does not scale them again' );
+		$this->assertStringNotContainsString( 'rem-size', $css );
+	}
+
+	/**
+	 * Under a colour scheme, buttons take the scheme's link and page colours as a pair (a filled button's background
+	 * follows the theme tokens, so its text must follow too); outline buttons keep a transparent background.
+	 */
+	public function test_button_colours(): void {
+		$filled = self::rules( 'html[data-a11y-colour] body :where(.wp-element-button, .wp-block-button__link, .wp-block-search__button' );
+		$this->assertCount( 1, $filled );
+		$this->assertStringContainsString( 'background-color: var(--a11y-link) !important', $filled[0][1] );
+		$this->assertStringContainsString( 'color: var(--a11y-page) !important', $filled[0][1] );
+		$this->assertStringContainsString( '.ja11y-panel *', $filled[0][0] );
+		$outline = self::rules( 'html[data-a11y-colour] body :where(.is-style-outline > .wp-block-button__link' );
+		$this->assertCount( 1, $outline );
+		$this->assertStringContainsString( 'background-color: transparent !important', $outline[0][1] );
+		$this->assertStringContainsString( 'color: var(--a11y-link) !important', $outline[0][1] );
+	}
+
+	/**
+	 * Line width reaches text outside <main> (front-page templates) but not the site header, footer or navigation.
+	 */
+	public function test_line_width_scope(): void {
+		$rules = self::rules( 'html[data-a11y-narrow] body :where(p,' );
+		$this->assertCount( 1, $rules );
+		$this->assertStringNotContainsString( 'main', $rules[0][0] );
+		foreach ( array( 'nav *', 'header.wp-block-template-part *', 'footer.wp-block-template-part *', '.site-header *' ) as $skip ) {
+			$this->assertStringContainsString( $skip, $rules[0][0] );
+		}
 	}
 }

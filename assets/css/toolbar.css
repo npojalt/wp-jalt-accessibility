@@ -145,27 +145,33 @@ html[data-a11y-wordspacing] body :where(p, li, dd, dt, td, th, blockquote, label
 	word-spacing: var(--a11y-ws) !important;
 }
 
-/* 5. Alignment: content text in the main content area only; never the panel or the read bar. */
-html[data-a11y-align="left"] :is(main, #main, .site-main, #primary, .wp-site-blocks main, body:not(:has(main, #main, .site-main, #primary, .wp-site-blocks main))) :where(p, li, td, th, blockquote, dd, dt, figcaption, h1, h2, h3, h4, h5, h6, div:not(.has-text-align-center, .aligncenter)):where(:not(.ja11y-panel, .ja11y-panel *, .ja11y-launcher, .ja11y-launcher *, .ja11y-readbar, .ja11y-readbar *, .ja11y-guide, .ja11y-guide *, [contenteditable], [contenteditable] *, #wpadminbar, #wpadminbar *)) {
+/* 5. Alignment: text anywhere on the page but the site header, footer and navigation (front-page templates often put
+	their text outside <main>); never the panel or the read bar. */
+html[data-a11y-align="left"] body :where(p, li, td, th, blockquote, dd, dt, figcaption, h1, h2, h3, h4, h5, h6, div:not(.has-text-align-center, .aligncenter)):where(:not(.ja11y-panel, .ja11y-panel *, .ja11y-launcher, .ja11y-launcher *, .ja11y-readbar, .ja11y-readbar *, .ja11y-guide, .ja11y-guide *, [contenteditable], [contenteditable] *, nav *, header.wp-block-template-part *, footer.wp-block-template-part *, .site-header *, #masthead *, .site-footer *, #colophon *, #wpadminbar, #wpadminbar *)) {
 	text-align: start !important;
 }
 
-html[data-a11y-align="center"] :is(main, #main, .site-main, #primary, .wp-site-blocks main, body:not(:has(main, #main, .site-main, #primary, .wp-site-blocks main))) :where(p, li, td, th, blockquote, dd, dt, figcaption, h1, h2, h3, h4, h5, h6, div:not(.has-text-align-center, .aligncenter)):where(:not(.ja11y-panel, .ja11y-panel *, .ja11y-launcher, .ja11y-launcher *, .ja11y-readbar, .ja11y-readbar *, .ja11y-guide, .ja11y-guide *, [contenteditable], [contenteditable] *, #wpadminbar, #wpadminbar *)) {
+html[data-a11y-align="center"] body :where(p, li, td, th, blockquote, dd, dt, figcaption, h1, h2, h3, h4, h5, h6, div:not(.has-text-align-center, .aligncenter)):where(:not(.ja11y-panel, .ja11y-panel *, .ja11y-launcher, .ja11y-launcher *, .ja11y-readbar, .ja11y-readbar *, .ja11y-guide, .ja11y-guide *, [contenteditable], [contenteditable] *, nav *, header.wp-block-template-part *, footer.wp-block-template-part *, .site-header *, #masthead *, .site-footer *, #colophon *, #wpadminbar, #wpadminbar *)) {
 	text-align: center !important;
 }
 
-html[data-a11y-align="right"] :is(main, #main, .site-main, #primary, .wp-site-blocks main, body:not(:has(main, #main, .site-main, #primary, .wp-site-blocks main))) :where(p, li, td, th, blockquote, dd, dt, figcaption, h1, h2, h3, h4, h5, h6, div:not(.has-text-align-center, .aligncenter)):where(:not(.ja11y-panel, .ja11y-panel *, .ja11y-launcher, .ja11y-launcher *, .ja11y-readbar, .ja11y-readbar *, .ja11y-guide, .ja11y-guide *, [contenteditable], [contenteditable] *, #wpadminbar, #wpadminbar *)) {
+html[data-a11y-align="right"] body :where(p, li, td, th, blockquote, dd, dt, figcaption, h1, h2, h3, h4, h5, h6, div:not(.has-text-align-center, .aligncenter)):where(:not(.ja11y-panel, .ja11y-panel *, .ja11y-launcher, .ja11y-launcher *, .ja11y-readbar, .ja11y-readbar *, .ja11y-guide, .ja11y-guide *, [contenteditable], [contenteditable] *, nav *, header.wp-block-template-part *, footer.wp-block-template-part *, .site-header *, #masthead *, .site-footer *, #colophon *, #wpadminbar, #wpadminbar *)) {
 	text-align: end !important;
 }
 
-html[data-a11y-align="justify"] :is(main, #main, .site-main, #primary, .wp-site-blocks main, body:not(:has(main, #main, .site-main, #primary, .wp-site-blocks main))) :where(p, li, td, th, blockquote, dd, dt, figcaption, h1, h2, h3, h4, h5, h6, div:not(.has-text-align-center, .aligncenter)):where(:not(.ja11y-panel, .ja11y-panel *, .ja11y-launcher, .ja11y-launcher *, .ja11y-readbar, .ja11y-readbar *, .ja11y-guide, .ja11y-guide *, [contenteditable], [contenteditable] *, #wpadminbar, #wpadminbar *)) {
+html[data-a11y-align="justify"] body :where(p, li, td, th, blockquote, dd, dt, figcaption, h1, h2, h3, h4, h5, h6, div:not(.has-text-align-center, .aligncenter)):where(:not(.ja11y-panel, .ja11y-panel *, .ja11y-launcher, .ja11y-launcher *, .ja11y-readbar, .ja11y-readbar *, .ja11y-guide, .ja11y-guide *, [contenteditable], [contenteditable] *, nav *, header.wp-block-template-part *, footer.wp-block-template-part *, .site-header *, #masthead *, .site-footer *, #colophon *, #wpadminbar, #wpadminbar *)) {
 	text-align: justify !important;
 }
 
-/* 6. Line width: text blocks only. List items count when they are plain (no class) or inside authored content, so
-	navigation and other classed structural lists keep their width. */
-html[data-a11y-narrow] :is(main, #main, .site-main, #primary, .wp-site-blocks main, body:not(:has(main, #main, .site-main, #primary, .wp-site-blocks main))) :where(p, blockquote, dd, li:not([class]), :is(.entry-content, .wp-block-post-content, .comment-content, .widget, .wp-block-html) li):where(:not(.ja11y-panel, .ja11y-panel *, .ja11y-launcher, .ja11y-launcher *, .ja11y-readbar, .ja11y-readbar *, .ja11y-guide, .ja11y-guide *, nav *, #wpadminbar, #wpadminbar *)) {
+/* 6. Line width: text blocks anywhere on the page but the site header, footer and navigation (front-page templates
+	often put their text outside <main>). List items count when they are plain (no class) or inside authored content,
+	so navigation and other classed structural lists keep their width. A centred paragraph stays centred once narrowed. */
+html[data-a11y-narrow] body :where(p, blockquote, dd, li:not([class]), :is(.entry-content, .wp-block-post-content, .comment-content, .widget, .wp-block-html) li):where(:not(.ja11y-panel, .ja11y-panel *, .ja11y-launcher, .ja11y-launcher *, .ja11y-readbar, .ja11y-readbar *, .ja11y-guide, .ja11y-guide *, nav *, header.wp-block-template-part *, footer.wp-block-template-part *, .site-header *, #masthead *, .site-footer *, #colophon *, #wpadminbar, #wpadminbar *)) {
 	max-inline-size: var(--a11y-measure) !important;
+}
+
+html[data-a11y-narrow] body :where(p.has-text-align-center, [style*="text-align: center"]:is(p, blockquote)):where(:not(.ja11y-panel *, nav *, header.wp-block-template-part *, footer.wp-block-template-part *, #wpadminbar *)) {
+	margin-inline: auto !important;
 }
 
 /* 7. Colour schemes, only when colours are not forced (Windows High Contrast wins). The scheme's custom properties
@@ -233,6 +239,26 @@ html[data-a11y-narrow] :is(main, #main, .site-main, #primary, .wp-site-blocks ma
 	html[data-a11y-colour] body :where(a:not(.wp-element-button, .wp-block-button__link, .button, .btn, [role="button"])) :where(span, strong, b, em, i, small, code, time):where(:not(.ja11y-sample, .ja11y-sample *, .ja11y-swatch, .ja11y-swatch *, .ja11y-preview, .ja11y-preview *, .ja11y-launcher, .ja11y-launcher *, .ja11y-guide, .ja11y-guide *, #wpadminbar, #wpadminbar *)) {
 		color: var(--a11y-link) !important;
 		text-decoration: underline !important;
+	}
+
+	/* Buttons, which the link rules leave out: their backgrounds follow the theme tokens to the scheme, so their
+		text must too, or a filled button keeps the theme's white text on the scheme's link colour. Filled: link
+		colour with page-colour text; outline: link-colour text and border. Both pairs keep the scheme's 7:1. */
+	html[data-a11y-colour] body :where(.wp-element-button, .wp-block-button__link, .wp-block-search__button, .wp-block-file__button, .button, .btn, a[role="button"], input:is([type="submit"], [type="button"], [type="reset"])):where(:not(.ja11y-panel, .ja11y-panel *, .ja11y-sample, .ja11y-sample *, .ja11y-swatch, .ja11y-swatch *, .ja11y-preview, .ja11y-preview *, .ja11y-launcher, .ja11y-launcher *, .ja11y-readbar, .ja11y-readbar *, .ja11y-guide, .ja11y-guide *, #wpadminbar, #wpadminbar *)) {
+		background-color: var(--a11y-link) !important;
+		background-image: none !important;
+		color: var(--a11y-page) !important;
+		border-color: var(--a11y-link) !important;
+	}
+
+	html[data-a11y-colour] body :where(.is-style-outline > .wp-block-button__link, .wp-block-button__link.is-style-outline):where(:not(.ja11y-panel *, .ja11y-sample *, #wpadminbar *)) {
+		background-color: transparent !important;
+		color: var(--a11y-link) !important;
+		border-color: currentcolor !important;
+	}
+
+	html[data-a11y-colour] body :where(.wp-element-button, .wp-block-button__link, .button, .btn, a[role="button"]) :where(*):where(:not(svg, svg *, img, .ja11y-panel *, .ja11y-sample *, #wpadminbar *)) {
+		color: inherit !important;
 	}
 
 	/* Authored colours lose to the scheme: inline colours and backgrounds (the shorthand too) and legacy
@@ -849,6 +875,11 @@ html[data-a11y-motion="on"] *::after {
 
 .ja11y-panel .ja11y-warn {
 	color: var(--ja11y-warn);
+}
+
+/* The browser's own [hidden] rule covers HTML elements only. */
+.ja11y-panel svg[hidden] {
+	display: none;
 }
 
 /* Custom colour editor: part of the colour view, shown instead of the swatches. */

@@ -861,10 +861,14 @@
 		}
 		const warn = tile.querySelector( '.ja11y-warn' );
 		if ( warn ) {
-			warn.hidden = ! (
-				state.colour === 'custom' &&
-				customVars() &&
-				customVars()[ 8 ] === 1
+			// An <svg> has no .hidden property: set the attribute (the stylesheet hides svg[hidden]).
+			warn.toggleAttribute(
+				'hidden',
+				! (
+					state.colour === 'custom' &&
+					customVars() &&
+					customVars()[ 8 ] === 1
+				)
 			);
 		}
 	};
