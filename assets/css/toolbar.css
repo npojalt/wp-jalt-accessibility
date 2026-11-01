@@ -170,7 +170,7 @@ html[data-a11y-narrow] body :where(p, blockquote, dd, li:not([class]), :is(.entr
 	max-inline-size: var(--a11y-measure) !important;
 }
 
-html[data-a11y-narrow] body :where(p.has-text-align-center, [style*="text-align: center"]:is(p, blockquote)):where(:not(.ja11y-panel *, nav *, header.wp-block-template-part *, footer.wp-block-template-part *, #wpadminbar *)) {
+html[data-a11y-narrow] body :where(p.has-text-align-center, [style*="text-align: center"]:is(p, blockquote)):where(:not(.ja11y-panel, .ja11y-panel *, .ja11y-launcher, .ja11y-launcher *, .ja11y-readbar, .ja11y-readbar *, .ja11y-guide, .ja11y-guide *, nav *, header.wp-block-template-part *, footer.wp-block-template-part *, #wpadminbar *)) {
 	margin-inline: auto !important;
 }
 

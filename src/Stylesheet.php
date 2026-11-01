@@ -156,9 +156,10 @@ final class Stylesheet {
 	/**
 	 * The theme's font-size presets scaled by the text size. Block themes size text through
 	 * --wp--preset--font-size--* variables, often in px (fluid ones as a clamp() of px bounds and a rem + vw middle),
-	 * which root scaling cannot move. A preset with an absolute length becomes calc(<value> * var(--a11y-size) / 100),
-	 * with its rem lengths first turned into px at 16px each (core's own conversion when it built the clamp()), so
-	 * nothing is scaled twice by the root. A preset in rem or em only already follows the root and is left alone.
+	 * which root scaling cannot move, nor the vw part of a fluid size. A preset with an absolute or viewport length
+	 * becomes calc(<value> * var(--a11y-size) / 100), with its rem lengths first turned into px at 16px each (core's
+	 * own conversion when it built the clamp()), so nothing is scaled twice by the root. A preset in rem or em only
+	 * already follows the root and is left alone.
 	 *
 	 * @return string
 	 */
@@ -181,7 +182,7 @@ final class Stylesheet {
 			if ( ! preg_match( '/^[a-z0-9-]+$/D', $slug ) || ! preg_match( '/^[0-9a-zA-Z.,()%+*\/\s-]+$/D', $value ) ) {
 				continue;
 			}
-			if ( preg_match( '/(?<![\w.])\d*\.?\d+(px|pt|pc|in|cm|mm|q)\b/i', $value ) ) {
+			if ( preg_match( '/(?<![\w.])\d*\.?\d+(px|pt|pc|in|cm|mm|q|vw|vh|vmin|vmax)\b/i', $value ) ) {
 				$fixed = (string) preg_replace( '/(?<![\w.])(\d*\.?\d+)rem\b/', '($1 * 16px)', $value );
 				$css  .= '--wp--preset--font-size--' . $slug . ':calc(' . $fixed . ' * var(--a11y-size, 100) / 100);';
 			}

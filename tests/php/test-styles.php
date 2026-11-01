@@ -214,8 +214,8 @@ class Test_Styles extends A11y_TestCase {
 	}
 
 	/**
-	 * Font-size presets in absolute units, fluid ones too, scale with the text size; rem presets (which follow the
-	 * root already) do not.
+	 * Font-size presets in absolute units, and every fluid one, scale with the text size; fixed rem presets (which
+	 * follow the root already) do not.
 	 */
 	public function test_preset_sizes(): void {
 		$presets = static function ( WP_Theme_JSON_Data $data ): WP_Theme_JSON_Data {
@@ -240,6 +240,14 @@ class Test_Styles extends A11y_TestCase {
 									),
 								),
 								array(
+									'slug'  => 'rem-fluid',
+									'size'  => '1.5rem',
+									'fluid' => array(
+										'min' => '1.125rem',
+										'max' => '1.5rem',
+									),
+								),
+								array(
 									'slug'  => 'rem-size',
 									'size'  => '1.25rem',
 									'fluid' => false,
@@ -260,6 +268,8 @@ class Test_Styles extends A11y_TestCase {
 		$this->assertStringContainsString( '--wp--preset--font-size--px-size:calc(20px * var(--a11y-size, 100) / 100);', $css );
 		$this->assertMatchesRegularExpression( '/--wp--preset--font-size--fluid-size:calc\\(clamp\\(18px, \\([0-9.]+ \\* 16px\\) \\+ [^;]*, 22px\\) \\* var\\(--a11y-size, 100\\) \\/ 100\\);/', $css );
 		$this->assertStringNotContainsString( 'rem', $css, 'rem lengths become px, so the root does not scale them again' );
+		// A fluid rem preset scales too (its vw part does not follow the root); a fixed rem one is left to the root.
+		$this->assertMatchesRegularExpression( '/--wp--preset--font-size--rem-fluid:calc\\(clamp\\(\\(1\\.125 \\* 16px\\), [^;]*vw[^;]* \\* var\\(--a11y-size, 100\\) \\/ 100\\);/', $css );
 		$this->assertStringNotContainsString( 'rem-size', $css );
 	}
 
