@@ -1,0 +1,210 @@
+<?php
+/**
+ * The stylesheet: rule-level checks of what each feature may and may not touch.
+ *
+ * @package   JALT\Accessibility
+ * @copyright 2023 Ponlawat Weerapanpisit <ponlawat_w@outlook.co.th>
+ * @copyright 2026 Adam Jenkins <adam@wisecat.net>
+ * @license   GPL-3.0-or-later
+ */
+
+use JALT\Accessibility\Stylesheet;
+
+/**
+ * Stylesheet tests.
+ */
+class Test_Styles extends A11y_TestCase {
+	/**
+	 * The stylesheet without comments.
+	 *
+	 * @return string
+	 */
+	private static function css(): string {
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- the plugin's own file.
+		$css = (string) file_get_contents( dirname( __DIR__, 2 ) . '/assets/css/toolbar.css' );
+		return (string) preg_replace( '#/\*.*?\*/#s', '', $css );
+	}
+
+	/**
+	 * Every rule's selector whose text contains a needle, with its declarations.
+	 *
+	 * @param string $needle e.g. 'data-a11y-align'.
+	 * @return array<int, array{0: string, 1: string}> [selector, body]
+	 */
+	private static function rules( string $needle ): array {
+		preg_match_all( '/([^{}]+)\{([^{}]*)\}/', self::css(), $m, PREG_SET_ORDER );
+		$out = array();
+		foreach ( $m as $rule ) {
+			if ( str_contains( $rule[1], $needle ) ) {
+				$out[] = array( trim( $rule[1] ), $rule[2] );
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * Each feature attribute whose rules must never reach the panel, the launcher, the read bar or the guide.
+	 *
+	 * @return array<string, array{0: string}>
+	 */
+	public static function excluded(): array {
+		return array(
+			'align'  => array( 'data-a11y-align' ),
+			'narrow' => array( 'data-a11y-narrow' ),
+			'links'  => array( 'data-a11y-links' ),
+			'images' => array( 'data-a11y-images' ),
+		);
+	}
+
+	/**
+	 * Alignment, line width, links and images exclude the plugin's UI and the admin bar, in every selector.
+	 *
+	 * @dataProvider excluded
+	 * @param string $attr Attribute.
+	 */
+	public function test_ui_excluded( string $attr ): void {
+		$rules = self::rules( $attr );
+		$this->assertNotEmpty( $rules );
+		foreach ( $rules as list( $selector ) ) {
+			foreach ( preg_split( '/,\s*(?=html\[)/', $selector ) as $one ) {
+				foreach ( array( '.ja11y-panel *', '.ja11y-launcher *', '.ja11y-readbar *', '.ja11y-guide *', '#wpadminbar *' ) as $ui ) {
+					$this->assertStringContainsString( $ui, $one, "$attr: $one" );
+				}
+			}
+		}
+	}
+
+	/**
+	 * The guide overlay is never focusable or clickable and sits below the panel.
+	 */
+	public function test_guide(): void {
+		$guide = self::rules( '.ja11y-guide {' === '' ? '' : '.ja11y-guide' );
+		$base  = array_values( array_filter( $guide, static fn( array $r ): bool => '.ja11y-guide' === $r[0] ) );
+		$this->assertCount( 1, $base );
+		$this->assertStringContainsString( 'pointer-events: none', $base[0][1] );
+		$this->assertStringContainsString( 'z-index: 99980', $base[0][1] );
+		$panel = array_values( array_filter( self::rules( '.ja11y-panel' ), static fn( array $r ): bool => '.ja11y-panel' === $r[0] ) );
+		$this->assertStringContainsString( 'z-index: 99990', $panel[0][1] );
+	}
+
+	/**
+	 * The panel follows the user's font, spacing, colours, focus ring, cursor and motion: those rules do not
+	 * exclude it (only the spacing previews and the launcher and guide).
+	 */
+	public function test_panel_follows(): void {
+		foreach ( array( 'data-a11y-font', 'data-a11y-letterspacing', 'data-a11y-wordspacing', 'data-a11y-focus', 'data-a11y-cursor', 'data-a11y-motion' ) as $attr ) {
+			foreach ( self::rules( $attr ) as list( $selector ) ) {
+				$this->assertStringNotContainsString( '.ja11y-panel *', $selector, $attr );
+			}
+		}
+		// Line height applies to the panel; the paragraph spacing it brings does not.
+		$lh = self::rules( 'data-a11y-lineheight' );
+		$this->assertStringNotContainsString( '.ja11y-panel *', $lh[0][0] );
+		$this->assertStringContainsString( 'margin-block-end', $lh[1][1] );
+		$this->assertStringContainsString( '.ja11y-panel *', $lh[1][0] );
+	}
+
+	/**
+	 * Dim is not doubled on <picture> (opacity multiplies), and the background-image rules exist for both modes.
+	 */
+	public function test_images(): void {
+		foreach ( self::rules( 'data-a11y-images="dim"' ) as list( $selector, $body ) ) {
+			if ( str_contains( $body, 'opacity: 0.4' ) ) {
+				$this->assertStringNotContainsString( 'picture', $selector );
+			}
+		}
+		$hide = implode( "\n", array_column( self::rules( 'data-a11y-images="hide"' ), 0 ) );
+		$this->assertStringContainsString( '[style*="background" i][style*="url(" i]', $hide );
+		$dim = self::rules( '[style*="url(" i]):where(:not(:hover' );
+		$this->assertCount( 1, $dim );
+		$this->assertStringContainsString( 'box-shadow: inset 0 0 0 100vmax color-mix(in srgb, var(--a11y-page', $dim[0][1] );
+		$this->assertStringContainsString( '60%', $dim[0][1] );
+		// The alt text span shows only after a hidden image.
+		$alt = self::rules( '+ .ja11y-alt' );
+		$this->assertCount( 1, $alt );
+		$this->assertStringContainsString( 'data-a11y-images="hide"', $alt[0][0] );
+	}
+
+	/**
+	 * Every colour-scheme rule is inside @media (forced-colors: none), and authored inline colours lose.
+	 */
+	public function test_colours(): void {
+		$css = self::css();
+		$this->assertMatchesRegularExpression( '/@media \(forced-colors: none\) \{\s*html\[data-a11y-colour\]/', $css );
+		$outside = (string) preg_replace( '/@media \(forced-colors: none\) \{(?:[^{}]*\{[^{}]*\})*\s*\}/', '', $css );
+		$this->assertStringNotContainsString( 'html[data-a11y-colour] body', str_replace( 'html[data-a11y-colour][data-a11y-links="highlight"] body', '', $outside ) );
+		$authored = self::rules( ':is([style*="color" i], [style*="background" i], font[color], [bgcolor])' );
+		$this->assertCount( 1, $authored );
+		$this->assertStringContainsString( 'color: var(--a11y-text) !important', $authored[0][1] );
+		$this->assertStringContainsString( 'background-color: transparent !important', $authored[0][1] );
+		$this->assertStringContainsString( '.entry-content', $authored[0][0] );
+		// Media, maths and the panel's previews are never recoloured.
+		foreach ( self::rules( 'html[data-a11y-colour] body :where(' ) as list( $selector ) ) {
+			$this->assertStringContainsString( '.ja11y-sample *', $selector );
+		}
+	}
+
+	/**
+	 * Saturation is on <html> only and inside forced-colors: none; focus and motion values as specified.
+	 */
+	public function test_minor_features(): void {
+		foreach ( array(
+			'low'  => 'saturate(0.5)',
+			'grey' => 'grayscale(1)',
+			'high' => 'saturate(1.8)',
+		) as $v => $filter ) {
+			$r = self::rules( 'html[data-a11y-saturation="' . $v . '"]' );
+			$this->assertSame( 'html[data-a11y-saturation="' . $v . '"]', $r[0][0] );
+			$this->assertStringContainsString( "filter: $filter", $r[0][1] );
+		}
+		$this->assertStringContainsString( 'outline: 3px solid #000 !important', self::rules( 'data-a11y-focus="ring"' )[0][1] );
+		$this->assertStringContainsString( 'box-shadow: 0 0 0 9px #fff !important', self::rules( 'data-a11y-focus="thick"' )[0][1] );
+		$this->assertStringContainsString( 'url(../images/cursor.svg) 4 4', self::rules( 'data-a11y-cursor="large"' )[0][1] );
+		$this->assertStringContainsString( 'url(../images/cursor-xlarge.svg) 8 8', self::rules( 'data-a11y-cursor="xlarge"' )[0][1] );
+		$this->assertStringContainsString( 'scroll-behavior: auto', self::rules( 'html[data-a11y-motion="on"]' )[0][1] );
+		$this->assertStringContainsString( 'animation-duration: 0.001ms', self::rules( 'html[data-a11y-motion="on"] *' )[0][1] );
+	}
+
+	/**
+	 * Every selector list the filters can replace appears in the file exactly as the constants say, and a filter
+	 * swaps it (with relative URLs made absolute).
+	 */
+	public function test_filtered_selectors(): void {
+		$raw = self::css();
+		$this->assertStringContainsString( ':is(' . Stylesheet::MAIN . ',', $raw );
+		$this->assertStringContainsString( ':is(' . Stylesheet::CONTENT . ')', $raw );
+		$this->assertStringContainsString( Stylesheet::EXCLUDE, $raw );
+		$this->assertSame( Stylesheet::MAIN, Stylesheet::selectors()['main'] );
+
+		$filter = static fn(): array => array( '#content-area', 'bad{selector}' );
+		add_filter( 'jalt_a11y_main_selectors', $filter );
+		$sel    = Stylesheet::selectors();
+		$this->assertSame( '#content-area', $sel['main'] );
+		$css = Stylesheet::filtered_css( $sel );
+		$this->assertStringNotContainsString( Stylesheet::MAIN, $css );
+		$this->assertStringContainsString( ':is(#content-area,', $css );
+		$this->assertStringNotContainsString( 'url(../', $css );
+		remove_filter( 'jalt_a11y_main_selectors', $filter );
+	}
+
+	/**
+	 * The theme token map is filterable and only emits valid property names mapped to scheme colours.
+	 */
+	public function test_tokens(): void {
+		$css = Stylesheet::token_css();
+		$this->assertStringContainsString( '@media (forced-colors: none){html[data-a11y-colour]{', $css );
+		$this->assertStringContainsString( '--wp--preset--color--base:var(--a11y-page);', $css );
+		$filter = static fn(): array => array(
+			'--brand'    => 'link',
+			'--x;}body{' => 'page',
+			'--evil'     => 'red',
+		);
+		add_filter( 'jalt_a11y_colour_tokens', $filter );
+		$this->assertSame( '@media (forced-colors: none){html[data-a11y-colour]{--brand:var(--a11y-link);}}', Stylesheet::token_css() );
+		remove_filter( 'jalt_a11y_colour_tokens', $filter );
+		$root = static fn(): float => 62.5;
+		add_filter( 'jalt_a11y_root_font_size', $root );
+		$this->assertStringContainsString( 'html[data-a11y-size]{--a11y-root:0.625%}', Stylesheet::token_css() );
+		remove_filter( 'jalt_a11y_root_font_size', $root );
+	}
+}

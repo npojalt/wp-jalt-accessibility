@@ -1,0 +1,1104 @@
+/* stylelint-disable declaration-no-important, selector-type-no-unknown, no-descending-specificity, @stylistic/max-line-length --
+   every rule must beat theme and inline styles; mjx-container is a custom element; the rules are ordered by
+   feature; the :where() selector lists are long, so lines wrap at 120 columns. */
+
+/**
+ * Attribute-driven accessibility styles: each rule is keyed on a data-a11y-* attribute that the head script puts
+ * on <html>, and on the custom properties it sets there. A feature at its default sets no attribute, so none of
+ * its rules match.
+ *
+ * Selector lists that src/Stylesheet.php can replace through filters, written exactly as below:
+ *   main content:     main, #main, .site-main, #primary, .wp-site-blocks main
+ *   authored content: .entry-content, .wp-block-post-content, .comment-content, .widget, .wp-block-html
+ *   always excluded:  #wpadminbar, #wpadminbar *
+ *
+ * @package   JALT\Accessibility
+ * @copyright 2023 Ponlawat Weerapanpisit <ponlawat_w@outlook.co.th>
+ * @copyright 2026 Adam Jenkins <adam@wisecat.net>
+ * @license   GPL-3.0-or-later
+ */
+
+/* 1. Fonts. */
+@font-face {
+	font-family: "jalt_a11y_dyslexic";
+	font-weight: 400;
+	font-display: swap;
+	src: url(../fonts/opendyslexic-regular.woff2) format("woff2");
+}
+
+@font-face {
+	font-family: "jalt_a11y_dyslexic";
+	font-weight: 700;
+	font-display: swap;
+	src: url(../fonts/opendyslexic-bold.woff2) format("woff2");
+}
+
+@font-face {
+	font-family: "jalt_a11y_dyslexic";
+	font-style: italic;
+	font-weight: 400;
+	font-display: swap;
+	src: url(../fonts/opendyslexic-italic.woff2) format("woff2");
+}
+
+@font-face {
+	font-family: "jalt_a11y_readable";
+	font-weight: 400;
+	font-display: swap;
+	src: url(../fonts/atkinsonhyperlegible-regular.woff2) format("woff2");
+}
+
+@font-face {
+	font-family: "jalt_a11y_readable";
+	font-weight: 700;
+	font-display: swap;
+	src: url(../fonts/atkinsonhyperlegible-bold.woff2) format("woff2");
+}
+
+@font-face {
+	font-family: "jalt_a11y_lexend";
+	font-weight: 400;
+	font-display: swap;
+	src: url(../fonts/lexend-regular.woff2) format("woff2");
+}
+
+@font-face {
+	font-family: "jalt_a11y_lexend";
+	font-weight: 700;
+	font-display: swap;
+	src: url(../fonts/lexend-bold.woff2) format("woff2");
+}
+
+@font-face {
+	font-family: "jalt_a11y_comic";
+	font-weight: 400;
+	font-display: swap;
+	src: url(../fonts/comicneue-regular.woff2) format("woff2");
+}
+
+@font-face {
+	font-family: "jalt_a11y_comic";
+	font-weight: 700;
+	font-display: swap;
+	src: url(../fonts/comicneue-bold.woff2) format("woff2");
+}
+
+/* 2. Size: root scaling. --a11y-root is the theme's own root size as a fraction (1% unless a filter says the theme
+   sets, for example, 62.5% on <html>). Fixed inline sizes are rewritten by assets/js/effects.js. */
+html[data-a11y-size] {
+	font-size: calc(var(--a11y-size) * var(--a11y-root, 1%));
+}
+
+/* Legacy <font size> follows the root too (the browser maps it to keywords, which do not). */
+html[data-a11y-size] font[size="1"] {
+	font-size: 0.625rem;
+}
+
+html[data-a11y-size] font[size="2"] {
+	font-size: 0.8125rem;
+}
+
+html[data-a11y-size] font[size="3"] {
+	font-size: 1rem;
+}
+
+html[data-a11y-size] font[size="4"] {
+	font-size: 1.125rem;
+}
+
+html[data-a11y-size] font[size="5"] {
+	font-size: 1.5rem;
+}
+
+html[data-a11y-size] font[size="6"] {
+	font-size: 2rem;
+}
+
+html[data-a11y-size] font[size="7"] {
+	font-size: 3rem;
+}
+
+/* 3. Font: content and the plugin's own panel and read bar; icon fonts, code and maths excluded. .ja11y-sample marks
+   a preview that shows its own font and spacing; .ja11y-ownfont marks a font option's label, which shows its own
+   font but follows the user's spacing like every other label. */
+html[data-a11y-font] body :where(*:not(.dashicons, .dashicons-before, [class^="dashicons"], [class*=" dashicons"], .fa, .fas, .far, .fab, [class*="fa-"], [class*="icon"], .genericon, [class*="genericon"], code, pre, kbd, samp, code *, pre *, kbd *, samp *, math, math *, .MathJax, .MathJax *, mjx-container, mjx-container *, .katex, .katex *, .ja11y-sample, .ja11y-sample *, .ja11y-ownfont, .ja11y-ownfont *, .ja11y-guide, .ja11y-guide *, #wpadminbar, #wpadminbar *)) {
+	font-family: var(--a11y-font) !important;
+}
+
+/* 4. Spacing: three independent values in em; maths excluded (it positions glyphs from measured widths), and so
+   are the spacing options' previews (.ja11y-sample), which show their own value. Paragraph spacing follows line
+   height: 1.5 gives 2em, the WCAG 1.4.12 value. The panel follows the line height but not the paragraph spacing,
+   which would only add empty space under its own lines. */
+html[data-a11y-lineheight] body :where(p, li, dd, dt, td, th, blockquote, label, span, a, div):where(:not(math, math *, .MathJax, .MathJax *, mjx-container, mjx-container *, .katex, .katex *, .ja11y-launcher, .ja11y-launcher *, .ja11y-guide, .ja11y-guide *, .ja11y-sample, .ja11y-sample *, #wpadminbar, #wpadminbar *)) {
+	line-height: var(--a11y-lh) !important;
+}
+
+html[data-a11y-lineheight] body :where(p):where(:not(math, math *, .MathJax, .MathJax *, mjx-container, mjx-container *, .katex, .katex *, .ja11y-panel, .ja11y-panel *, .ja11y-launcher, .ja11y-launcher *, .ja11y-readbar, .ja11y-readbar *, .ja11y-guide, .ja11y-guide *, #wpadminbar, #wpadminbar *)) {
+	margin-block-end: calc(var(--a11y-lh) * 1.33em) !important;
+}
+
+html[data-a11y-letterspacing] body :where(p, li, dd, dt, td, th, blockquote, label, span, a, div):where(:not(math, math *, .MathJax, .MathJax *, mjx-container, mjx-container *, .katex, .katex *, .ja11y-launcher, .ja11y-launcher *, .ja11y-guide, .ja11y-guide *, .ja11y-sample, .ja11y-sample *, #wpadminbar, #wpadminbar *)) {
+	letter-spacing: var(--a11y-ls) !important;
+}
+
+html[data-a11y-wordspacing] body :where(p, li, dd, dt, td, th, blockquote, label, span, a, div):where(:not(math, math *, .MathJax, .MathJax *, mjx-container, mjx-container *, .katex, .katex *, .ja11y-launcher, .ja11y-launcher *, .ja11y-guide, .ja11y-guide *, .ja11y-sample, .ja11y-sample *, #wpadminbar, #wpadminbar *)) {
+	word-spacing: var(--a11y-ws) !important;
+}
+
+/* 5. Alignment: content text in the main content area only; never the panel or the read bar. */
+html[data-a11y-align="left"] :is(main, #main, .site-main, #primary, .wp-site-blocks main, body:not(:has(main, #main, .site-main, #primary, .wp-site-blocks main))) :where(p, li, td, th, blockquote, dd, dt, figcaption, h1, h2, h3, h4, h5, h6, div:not(.has-text-align-center, .aligncenter)):where(:not(.ja11y-panel, .ja11y-panel *, .ja11y-launcher, .ja11y-launcher *, .ja11y-readbar, .ja11y-readbar *, .ja11y-guide, .ja11y-guide *, [contenteditable], [contenteditable] *, #wpadminbar, #wpadminbar *)) {
+	text-align: start !important;
+}
+
+html[data-a11y-align="center"] :is(main, #main, .site-main, #primary, .wp-site-blocks main, body:not(:has(main, #main, .site-main, #primary, .wp-site-blocks main))) :where(p, li, td, th, blockquote, dd, dt, figcaption, h1, h2, h3, h4, h5, h6, div:not(.has-text-align-center, .aligncenter)):where(:not(.ja11y-panel, .ja11y-panel *, .ja11y-launcher, .ja11y-launcher *, .ja11y-readbar, .ja11y-readbar *, .ja11y-guide, .ja11y-guide *, [contenteditable], [contenteditable] *, #wpadminbar, #wpadminbar *)) {
+	text-align: center !important;
+}
+
+html[data-a11y-align="right"] :is(main, #main, .site-main, #primary, .wp-site-blocks main, body:not(:has(main, #main, .site-main, #primary, .wp-site-blocks main))) :where(p, li, td, th, blockquote, dd, dt, figcaption, h1, h2, h3, h4, h5, h6, div:not(.has-text-align-center, .aligncenter)):where(:not(.ja11y-panel, .ja11y-panel *, .ja11y-launcher, .ja11y-launcher *, .ja11y-readbar, .ja11y-readbar *, .ja11y-guide, .ja11y-guide *, [contenteditable], [contenteditable] *, #wpadminbar, #wpadminbar *)) {
+	text-align: end !important;
+}
+
+html[data-a11y-align="justify"] :is(main, #main, .site-main, #primary, .wp-site-blocks main, body:not(:has(main, #main, .site-main, #primary, .wp-site-blocks main))) :where(p, li, td, th, blockquote, dd, dt, figcaption, h1, h2, h3, h4, h5, h6, div:not(.has-text-align-center, .aligncenter)):where(:not(.ja11y-panel, .ja11y-panel *, .ja11y-launcher, .ja11y-launcher *, .ja11y-readbar, .ja11y-readbar *, .ja11y-guide, .ja11y-guide *, [contenteditable], [contenteditable] *, #wpadminbar, #wpadminbar *)) {
+	text-align: justify !important;
+}
+
+/* 6. Line width: text blocks only. List items count when they are plain (no class) or inside authored content, so
+   navigation and other classed structural lists keep their width. */
+html[data-a11y-narrow] :is(main, #main, .site-main, #primary, .wp-site-blocks main, body:not(:has(main, #main, .site-main, #primary, .wp-site-blocks main))) :where(p, blockquote, dd, li:not([class]), :is(.entry-content, .wp-block-post-content, .comment-content, .widget, .wp-block-html) li):where(:not(.ja11y-panel, .ja11y-panel *, .ja11y-launcher, .ja11y-launcher *, .ja11y-readbar, .ja11y-readbar *, .ja11y-guide, .ja11y-guide *, nav *, #wpadminbar, #wpadminbar *)) {
+	max-inline-size: var(--a11y-measure) !important;
+}
+
+/* 7. Colour schemes, only when colours are not forced (Windows High Contrast wins). The scheme's custom properties
+   paint the page, its surfaces, fields, text and links; theme tokens (theme.json presets and the variables of
+   common themes) are repointed by inline rules from src/Stylesheet.php. The panel and the read bar take the scheme
+   too; previews that show their own colours (.ja11y-sample, the swatches and the custom editor's preview) never
+   do, and neither do images, media, icons or maths. */
+@media (forced-colors: none) {
+
+	html[data-a11y-colour] {
+		background-color: var(--a11y-page) !important;
+		color: var(--a11y-text) !important;
+	}
+
+	html[data-a11y-mode="dark"] {
+		color-scheme: dark;
+	}
+
+	html[data-a11y-colour] body {
+		background-color: var(--a11y-page) !important;
+		color: var(--a11y-text) !important;
+	}
+
+	/* Page-coloured containers. */
+	html[data-a11y-colour] body :where(.wp-site-blocks, #page, .site, #content, .site-content, .content-area, main, .site-main, #primary, article, .hentry, .entry-content, .wp-block-post-content, .ast-container, .site-container, .inside-article):where(:not(img, video, picture, svg, canvas, iframe, object, embed, audio, math, math *, .MathJax, .MathJax *, mjx-container, mjx-container *, .ja11y-sample, .ja11y-sample *, .ja11y-swatch, .ja11y-swatch *, .ja11y-preview, .ja11y-preview *, .ja11y-launcher, .ja11y-launcher *, .ja11y-guide, .ja11y-guide *, #wpadminbar, #wpadminbar *)) {
+		background-color: var(--a11y-page) !important;
+		color: var(--a11y-text) !important;
+	}
+
+	/* Raised surfaces: cards, groups with a background, widgets, tables, code, dropdowns and dialogs. */
+	html[data-a11y-colour] body :where(.has-background, .card, .widget, aside, .sidebar, .widget-area, table, td, .wp-block-code, pre, code, kbd, .wp-block-pullquote, .wp-block-details, details, .sub-menu, .children, .wp-block-navigation__submenu-container, .dropdown-menu, dialog, [role="dialog"], .modal, .comment-body, fieldset, .wp-block-search__inside-wrapper, .ast-separate-container .ast-article-post, .ast-separate-container .ast-article-single, .one-container .container, .separate-containers .inside-article):where(:not(img, video, picture, svg, canvas, iframe, object, embed, audio, math, math *, .MathJax, .MathJax *, mjx-container, mjx-container *, .ja11y-panel, .ja11y-sample, .ja11y-sample *, .ja11y-swatch, .ja11y-swatch *, .ja11y-preview, .ja11y-preview *, .ja11y-launcher, .ja11y-launcher *, .ja11y-guide, .ja11y-guide *, #wpadminbar, #wpadminbar *)) {
+		background-color: var(--a11y-surface1) !important;
+		color: var(--a11y-text) !important;
+		border-color: var(--a11y-text) !important;
+	}
+
+	/* Site header, footer and navigation bars, table headers and highlights: the second tier. */
+	html[data-a11y-colour] body :where(.site-header, #masthead, header.wp-block-template-part, .site-footer, #colophon, footer.wp-block-template-part, .main-navigation, .wp-block-navigation__responsive-container.is-menu-open, .main-header-bar, .ast-primary-header-bar, .ast-above-header-bar, .ast-below-header-bar, .site-primary-footer-wrap, .site-below-footer-wrap, .site-above-footer-wrap, .inside-navigation, .main-navigation .inside-navigation, .site-info, th, thead, mark):where(:not(img, video, picture, svg, canvas, iframe, object, embed, audio, math, math *, .MathJax, .MathJax *, mjx-container, mjx-container *, .ja11y-sample, .ja11y-sample *, .ja11y-swatch, .ja11y-swatch *, .ja11y-preview, .ja11y-preview *, .ja11y-launcher, .ja11y-launcher *, .ja11y-guide, .ja11y-guide *, #wpadminbar, #wpadminbar *)) {
+		background-color: var(--a11y-surface2) !important;
+		color: var(--a11y-text) !important;
+		border-color: var(--a11y-text) !important;
+	}
+
+	/* A cover block's overlay takes the page colour, so its text keeps the scheme's contrast over the photo. */
+	html[data-a11y-colour] body :where(.wp-block-cover__background, .wp-block-cover .has-background-dim):where(:not(#wpadminbar *)) {
+		background-color: var(--a11y-page) !important;
+		background-image: none !important;
+		opacity: 0.9 !important;
+	}
+
+	/* Text-entry fields only: buttons, checkboxes, radios and switches keep the theme's look. */
+	html[data-a11y-colour] body :where(select, textarea, input:not([type="submit"], [type="button"], [type="reset"], [type="image"], [type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"])):where(:not(.ja11y-sample, .ja11y-sample *, .ja11y-swatch, .ja11y-swatch *, .ja11y-preview, .ja11y-preview *, .ja11y-launcher, .ja11y-launcher *, .ja11y-guide, .ja11y-guide *, #wpadminbar, #wpadminbar *)) {
+		background-color: var(--a11y-field) !important;
+		color: var(--a11y-text) !important;
+		border-color: var(--a11y-text) !important;
+	}
+
+	/* Text the theme colours itself: headings, meta text, captions. Buttons keep the theme's colour pairs. */
+	html[data-a11y-colour] body :where(h1, h2, h3, h4, h5, h6, p, li, dt, dd, th, td, caption, figcaption, blockquote, cite, q, label, legend, small, strong, b, em, i, u, s, span, div, time, address, summary, abbr, dfn, del, ins, sub, sup, pre, code, kbd, samp, var, font):where(:not(button, button *, .wp-element-button, .wp-element-button *, .wp-block-button__link, .wp-block-button__link *, .button, .button *, .btn, .btn *, [role="button"], [role="button"] *, a, a *, math, math *, .MathJax, .MathJax *, mjx-container, mjx-container *, .ja11y-sample, .ja11y-sample *, .ja11y-swatch, .ja11y-swatch *, .ja11y-preview, .ja11y-preview *, .ja11y-launcher, .ja11y-launcher *, .ja11y-guide, .ja11y-guide *, #wpadminbar, #wpadminbar *)) {
+		color: var(--a11y-text) !important;
+	}
+
+	/* Links. */
+	html[data-a11y-colour] body :where(a:not(.wp-element-button, .wp-block-button__link, .button, .btn, [role="button"])):where(:not(.ja11y-sample, .ja11y-sample *, .ja11y-swatch, .ja11y-swatch *, .ja11y-preview, .ja11y-preview *, .ja11y-launcher, .ja11y-launcher *, .ja11y-guide, .ja11y-guide *, #wpadminbar, #wpadminbar *)),
+	html[data-a11y-colour] body :where(a:not(.wp-element-button, .wp-block-button__link, .button, .btn, [role="button"])) :where(span, strong, b, em, i, small, code, time):where(:not(.ja11y-sample, .ja11y-sample *, .ja11y-swatch, .ja11y-swatch *, .ja11y-preview, .ja11y-preview *, .ja11y-launcher, .ja11y-launcher *, .ja11y-guide, .ja11y-guide *, #wpadminbar, #wpadminbar *)) {
+		color: var(--a11y-link) !important;
+		text-decoration: underline !important;
+	}
+
+	/* Authored colours lose to the scheme: inline colours and backgrounds (the shorthand too) and legacy
+	   <font color> and bgcolor, in the main content and in authored content anywhere (widgets too). Otherwise pasted
+	   highlights leave light text on a pale background. Inline background images stay (section 9 handles them). */
+	html[data-a11y-colour] :is(main, #main, .site-main, #primary, .wp-site-blocks main, body:not(:has(main, #main, .site-main, #primary, .wp-site-blocks main)), .entry-content, .wp-block-post-content, .comment-content, .widget, .wp-block-html) :is([style*="color" i], [style*="background" i], font[color], [bgcolor]):where(:not(img, video, picture, svg, canvas, iframe, object, embed, audio, math, math *, .MathJax, .MathJax *, mjx-container, mjx-container *, .wp-block-cover, .wp-block-cover__background, .ja11y-sample, .ja11y-sample *, .ja11y-swatch, .ja11y-swatch *, .ja11y-preview, .ja11y-preview *, .ja11y-launcher, .ja11y-launcher *, .ja11y-guide, .ja11y-guide *, #wpadminbar, #wpadminbar *)) {
+		color: var(--a11y-text) !important;
+		background-color: transparent !important;
+	}
+}
+
+/* 8. Links: no layout shift; never buttons, the panel or the read bar. "outline" is underline plus outline.
+   "highlight" keeps a dark text colour (#1d2125 on #fff3b0 is 14:1) rather than inheriting, which on a dark surface
+   would be light on light; under a scheme it uses the scheme's own surface and link colours. */
+html[data-a11y-links="underline"] body :where(a:not(.wp-element-button, .wp-block-button__link, .button, .btn, [role="button"])):where(:not(.ja11y-panel, .ja11y-panel *, .ja11y-launcher, .ja11y-launcher *, .ja11y-readbar, .ja11y-readbar *, .ja11y-guide, .ja11y-guide *, #wpadminbar, #wpadminbar *)) {
+	text-decoration: underline 2px !important;
+	text-underline-offset: 0.2em;
+}
+
+html[data-a11y-links="outline"] body :where(a:not(.wp-element-button, .wp-block-button__link, .button, .btn, [role="button"])):where(:not(.ja11y-panel, .ja11y-panel *, .ja11y-launcher, .ja11y-launcher *, .ja11y-readbar, .ja11y-readbar *, .ja11y-guide, .ja11y-guide *, #wpadminbar, #wpadminbar *)) {
+	text-decoration: underline 2px !important;
+	text-underline-offset: 0.2em;
+	outline: 2px solid var(--a11y-link, currentcolor);
+	outline-offset: 2px;
+}
+
+html[data-a11y-links="highlight"] body :where(a:not(.wp-element-button, .wp-block-button__link, .button, .btn, [role="button"])):where(:not(.ja11y-panel, .ja11y-panel *, .ja11y-launcher, .ja11y-launcher *, .ja11y-readbar, .ja11y-readbar *, .ja11y-guide, .ja11y-guide *, #wpadminbar, #wpadminbar *)) {
+	text-decoration: underline 2px !important;
+	text-underline-offset: 0.2em;
+	background-color: #fff3b0 !important;
+	color: #1d2125 !important;
+}
+
+html[data-a11y-colour][data-a11y-links="highlight"] body :where(a:not(.wp-element-button, .wp-block-button__link, .button, .btn, [role="button"])):where(:not(.ja11y-panel, .ja11y-panel *, .ja11y-launcher, .ja11y-launcher *, .ja11y-readbar, .ja11y-readbar *, .ja11y-guide, .ja11y-guide *, #wpadminbar, #wpadminbar *)) {
+	background-color: var(--a11y-surface2) !important;
+	color: var(--a11y-link) !important;
+}
+
+/* 9. Images. "hide": hidden, with the alt text shown by effects.js in a span right after the image. "dim": faded,
+   full opacity on hover and focus (of the image or of a link around it). Icons, emoji, avatars and the site logo
+   are left alone. "dim" leaves <picture> out: opacity multiplies down the tree, so dimming it as well as its <img>
+   would rest at 0.16. A photo drawn as an inline background image (cards, hero and cover blocks, page builders) is
+   dropped for "hide" and veiled in the page colour for "dim": an inset shadow paints over the background but under
+   the content, so the text on it keeps its contrast, and the veil at 60% gives the same result as opacity 0.4 over
+   the page. Background images set in a stylesheet are not covered. */
+html[data-a11y-images="hide"] body :where(img:not(.avatar, .emoji, .wp-smiley, .custom-logo, [class*="icon"]), svg[role="img"]):where(:not(.ja11y-panel, .ja11y-panel *, .ja11y-launcher, .ja11y-launcher *, .ja11y-readbar, .ja11y-readbar *, .ja11y-guide, .ja11y-guide *, #wpadminbar, #wpadminbar *)) {
+	visibility: hidden;
+}
+
+html[data-a11y-images="hide"] body :where(img:not(.avatar, .emoji, .wp-smiley, .custom-logo, [class*="icon"])):where(:not(.ja11y-panel, .ja11y-panel *, .ja11y-launcher, .ja11y-launcher *, .ja11y-readbar, .ja11y-readbar *, .ja11y-guide, .ja11y-guide *, #wpadminbar, #wpadminbar *)) {
+	background-image: none !important;
+}
+
+html[data-a11y-images="hide"] body :where([style*="background" i][style*="url(" i]):where(:not(.ja11y-panel, .ja11y-panel *, .ja11y-launcher, .ja11y-launcher *, .ja11y-readbar, .ja11y-readbar *, .ja11y-guide, .ja11y-guide *, #wpadminbar, #wpadminbar *)) {
+	background-image: none !important;
+}
+
+html[data-a11y-images="dim"] body :where(img:not(.avatar, .emoji, .wp-smiley, .custom-logo, [class*="icon"]), svg[role="img"]):where(:not(.ja11y-panel, .ja11y-panel *, .ja11y-launcher, .ja11y-launcher *, .ja11y-readbar, .ja11y-readbar *, .ja11y-guide, .ja11y-guide *, #wpadminbar, #wpadminbar *)) {
+	opacity: 0.4;
+}
+
+html[data-a11y-images="dim"] body :where([style*="background" i][style*="url(" i]):where(:not(:hover, :focus-within, a:hover *, a:focus *)):where(:not(.ja11y-panel, .ja11y-panel *, .ja11y-launcher, .ja11y-launcher *, .ja11y-readbar, .ja11y-readbar *, .ja11y-guide, .ja11y-guide *, #wpadminbar, #wpadminbar *)) {
+	box-shadow: inset 0 0 0 100vmax color-mix(in srgb, var(--a11y-page, var(--wp--preset--color--base, #fff)) 60%, transparent);
+}
+
+html[data-a11y-images="dim"] body :where(img:not(.avatar, .emoji, .wp-smiley, .custom-logo, [class*="icon"]), svg[role="img"]):where(:hover, :focus, :focus-within):where(:not(.ja11y-panel, .ja11y-panel *, .ja11y-launcher, .ja11y-launcher *, .ja11y-readbar, .ja11y-readbar *, .ja11y-guide, .ja11y-guide *, #wpadminbar, #wpadminbar *)),
+html[data-a11y-images="dim"] body :where(a:hover, a:focus) :where(img:not(.avatar, .emoji, .wp-smiley, .custom-logo, [class*="icon"]), svg[role="img"]):where(:not(.ja11y-panel, .ja11y-panel *, .ja11y-launcher, .ja11y-launcher *, .ja11y-readbar, .ja11y-readbar *, .ja11y-guide, .ja11y-guide *, #wpadminbar, #wpadminbar *)) {
+	opacity: 1;
+}
+
+/* The alt text reaches assistive technology exactly once: the span is display:none unless the image before it is
+   hidden (and so out of the accessibility tree). */
+.ja11y-alt {
+	display: none;
+}
+
+html[data-a11y-images="hide"] body :where(img:not(.avatar, .emoji, .wp-smiley, .custom-logo, [class*="icon"])):where(:not(.ja11y-panel, .ja11y-panel *, .ja11y-launcher, .ja11y-launcher *, .ja11y-readbar, .ja11y-readbar *, .ja11y-guide, .ja11y-guide *, #wpadminbar, #wpadminbar *)) + .ja11y-alt {
+	display: inline-block;
+	border: 1px dashed currentcolor;
+	padding: 0.1em 0.4em;
+}
+
+/* 10. Saturation: on <html> only. */
+@media (forced-colors: none) {
+
+	html[data-a11y-saturation="low"] {
+		filter: saturate(0.5);
+	}
+
+	html[data-a11y-saturation="grey"] {
+		filter: grayscale(1);
+	}
+
+	html[data-a11y-saturation="high"] {
+		filter: saturate(1.8);
+	}
+}
+
+/* 11. Focus ring (two colours, so it shows on any background): "ring" 3px, "thick" 5px. Everywhere, the panel
+   included. */
+html[data-a11y-focus="ring"] :focus-visible {
+	outline: 3px solid #000 !important;
+	outline-offset: 2px !important;
+	box-shadow: 0 0 0 5px #fff !important;
+}
+
+html[data-a11y-focus="thick"] :focus-visible {
+	outline: 5px solid #000 !important;
+	outline-offset: 2px !important;
+	box-shadow: 0 0 0 9px #fff !important;
+}
+
+@media (forced-colors: active) {
+
+	html[data-a11y-focus="ring"] :focus-visible {
+		outline: 3px solid CanvasText !important;
+	}
+
+	html[data-a11y-focus="thick"] :focus-visible {
+		outline: 5px solid CanvasText !important;
+	}
+}
+
+/* 11b. Cursor: "large" 48px, "xlarge" 96px (browsers cap CSS cursors at 128px). Text entry keeps its own cursor. */
+html[data-a11y-cursor="large"],
+html[data-a11y-cursor="large"] :where(*:not(input, textarea, select, [contenteditable], input *, textarea *, select *, [contenteditable] *)) {
+	cursor: url(../images/cursor.svg) 4 4, auto !important;
+}
+
+html[data-a11y-cursor="xlarge"],
+html[data-a11y-cursor="xlarge"] :where(*:not(input, textarea, select, [contenteditable], input *, textarea *, select *, [contenteditable] *)) {
+	cursor: url(../images/cursor-xlarge.svg) 8 8, auto !important;
+}
+
+/* 12. Motion. The root needs its own rule: the descendant selectors below never match it, and smooth scrolling of
+   the page comes from the root. The panel stops its transitions too. */
+html[data-a11y-motion="on"] {
+	scroll-behavior: auto !important;
+}
+
+html[data-a11y-motion="on"] *,
+html[data-a11y-motion="on"] *::before,
+html[data-a11y-motion="on"] *::after {
+	animation-duration: 0.001ms !important;
+	animation-delay: 0s !important;
+	animation-iteration-count: 1 !important;
+	transition-duration: 0.001ms !important;
+	scroll-behavior: auto !important;
+}
+
+/* 13. Panel. It follows the user: sized in rem so it grows with the text size, in the user's font and spacing
+   (sections 3-4), focus ring, cursor and motion (11-12), and colours (the scheme's custom properties, else its own
+   light colours). Alignment, line width, links, images and the guide never apply to it. Its controls are styled
+   here completely, so theme button and heading styles do not leak in. */
+.ja11y-visually-hidden {
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	padding: 0 !important;
+	margin: -1px !important;
+	overflow: hidden !important;
+	clip-path: inset(50%) !important;
+	white-space: nowrap !important;
+	border: 0 !important;
+}
+
+.ja11y-panel,
+.ja11y-readbar,
+.ja11y-launcher {
+	--ja11y-bg: var(--a11y-page, #fff);
+	--ja11y-fg: var(--a11y-text, #1e1e1e);
+	--ja11y-line: var(--a11y-text, #6b6b6b);
+	--ja11y-accent: var(--a11y-link, #1e5bb5);
+	--ja11y-head-bg: var(--a11y-surface2, #1e5bb5);
+	--ja11y-head-fg: var(--a11y-text, #fff);
+	--ja11y-warn: var(--a11y-text, #b3261e);
+	box-sizing: border-box;
+}
+
+.ja11y-panel *,
+.ja11y-readbar *,
+.ja11y-panel *::before,
+.ja11y-panel *::after {
+	box-sizing: border-box;
+}
+
+.ja11y-icon {
+	display: inline-block;
+	flex-shrink: 0;
+	inline-size: 1.25em;
+	block-size: 1.25em;
+	fill: none;
+	stroke: currentcolor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	vertical-align: -0.2em;
+}
+
+/* Never taller than the viewport above its offset, so its header always stays on screen, and below the admin bar. */
+.ja11y-panel {
+	position: fixed;
+	inset-block-end: 104px;
+	inset-inline-end: 24px;
+	z-index: 99990;
+	display: flex;
+	flex-direction: column;
+	inline-size: clamp(380px, 50vw, 760px);
+	max-inline-size: calc(100vw - 48px);
+	max-block-size: min(80vh, calc(100vh - 152px));
+	margin: 0;
+	padding: 0;
+	overflow: auto;
+	font-size: 1rem;
+	font-weight: 400;
+	line-height: 1.5;
+	text-align: start;
+	background: var(--ja11y-bg);
+	color: var(--ja11y-fg);
+	border: 1px solid var(--ja11y-line);
+	border-radius: 0.625rem;
+	box-shadow: 0 4px 18px rgb(0 0 0 / 25%);
+}
+
+.ja11y-panel[hidden],
+.ja11y-panel [hidden],
+.ja11y-readbar[hidden],
+.ja11y-launcher[hidden] {
+	display: none !important;
+}
+
+.ja11y-panel > * {
+	flex-shrink: 0;
+}
+
+.ja11y-panel :where(button, input, select, textarea) {
+	font: inherit;
+	letter-spacing: inherit;
+	word-spacing: inherit;
+	text-transform: none;
+	margin: 0;
+}
+
+.ja11y-panel .ja11y-btn,
+.ja11y-readbar .ja11y-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.375em;
+	min-block-size: 2.25em;
+	padding: 0.25em 0.75em;
+	background: transparent;
+	color: inherit;
+	border: 1px solid currentcolor;
+	border-radius: 0.375em;
+	box-shadow: none;
+	font-size: 0.875em;
+	font-weight: 400;
+	line-height: var(--a11y-lh, 1.5);
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.ja11y-panel .ja11y-btn:hover,
+.ja11y-readbar .ja11y-btn:hover {
+	background: var(--a11y-hover, rgb(0 0 0 / 8%));
+	color: inherit;
+}
+
+.ja11y-panel .ja11y-btn-primary,
+.ja11y-readbar .ja11y-btn-primary {
+	background: var(--ja11y-accent);
+	color: var(--ja11y-bg);
+	border-color: var(--ja11y-accent);
+	font-weight: 600;
+}
+
+.ja11y-panel .ja11y-btn-primary:hover,
+.ja11y-readbar .ja11y-btn-primary:hover {
+	background: var(--ja11y-accent);
+	color: var(--ja11y-bg);
+	text-decoration: underline;
+}
+
+.ja11y-panel .ja11y-btn[disabled] {
+	cursor: not-allowed;
+	opacity: 0.6;
+}
+
+.ja11y-panel .ja11y-head {
+	position: sticky;
+	inset-block-start: 0;
+	z-index: 1;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.375em;
+	padding: 0.375em 0.625em;
+
+	/* The sticky header is bounded independently of the user's choices, so it can never cover the settings
+	   scrolling under it: its font grows with the user's text size up to a share of the viewport's smaller side,
+	   never below 16px, and its line height follows the user's up to 1.5. */
+	--ja11y-head-size: min(1rem, max(16px, 4.5vmin));
+	font-size: var(--ja11y-head-size);
+	background: var(--ja11y-head-bg);
+	color: var(--ja11y-head-fg);
+	border-block-end: 1px solid var(--ja11y-line);
+}
+
+.ja11y-panel .ja11y-title {
+	margin: 0;
+	margin-inline-end: auto;
+	padding: 0;
+	font-size: 1.0625em;
+	font-weight: 600;
+	line-height: min(var(--a11y-lh, 1.25), 1.5);
+	color: inherit;
+	text-transform: none;
+	letter-spacing: inherit;
+	overflow-wrap: anywhere;
+}
+
+.ja11y-panel .ja11y-head .ja11y-btn {
+	min-block-size: 0;
+	padding: 0.143em 0.571em;
+	line-height: min(var(--a11y-lh, 1.5), 1.5);
+}
+
+.ja11y-panel .ja11y-profiles {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.375rem;
+	padding: 0.5rem 0.5rem 0;
+}
+
+.ja11y-panel .ja11y-profile {
+	min-block-size: 2em;
+	white-space: nowrap;
+	border-radius: 1rem;
+	font-size: 0.875rem;
+	padding: 0.125rem 0.625rem;
+}
+
+.ja11y-panel .ja11y-devicenote {
+	margin: 0.375rem 0.5rem 0;
+	font-size: 0.875rem;
+}
+
+.ja11y-panel .ja11y-devicenote .ja11y-btn {
+	margin-inline-start: 0.375em;
+	min-block-size: 0;
+	padding: 0 0.375em;
+}
+
+/* Tiles fill as many columns as fit at the user's text size, at least one. No dense packing: a drawer must stay
+   under its tile's row. */
+.ja11y-panel .ja11y-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(9.5em, 100%), 1fr));
+	gap: 0.375em;
+	padding: 0.5em;
+}
+
+/* A tile's face: icon, name and the current value in words. */
+.ja11y-panel .ja11y-tile {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.125em;
+	min-block-size: 4.5em;
+	padding: 0.375em 0.5em;
+	background: transparent;
+	color: inherit;
+	border: 1px solid var(--ja11y-line);
+	border-radius: 0.5em;
+	box-shadow: none;
+	font-size: 0.875em;
+	line-height: var(--a11y-lh, 1.2);
+	text-align: center;
+	cursor: pointer;
+}
+
+.ja11y-panel .ja11y-tile:hover {
+	background: var(--a11y-hover, rgb(0 0 0 / 6%));
+	color: inherit;
+}
+
+.ja11y-panel .ja11y-tile .ja11y-label {
+	font-weight: 600;
+}
+
+.ja11y-panel .ja11y-tile .ja11y-value {
+	font-size: 0.9em;
+	overflow-wrap: anywhere;
+}
+
+/* A value other than the default: the accent border. An open drawer's tile: an accent bar at its foot. */
+.ja11y-panel .ja11y-tile[data-active] {
+	border-color: var(--ja11y-accent);
+	box-shadow: inset 0 0 0 1px var(--ja11y-accent);
+}
+
+.ja11y-panel .ja11y-tile[aria-expanded="true"] {
+	border-block-end: 0.25em solid var(--ja11y-accent);
+}
+
+.ja11y-panel .ja11y-tile[data-locked] {
+	cursor: default;
+}
+
+/* A drawer spans the grid under its tile's row. */
+.ja11y-panel .ja11y-drawer {
+	grid-column: 1 / -1;
+	display: flex;
+	flex-direction: column;
+	gap: 0.375em;
+	padding: 0.5em;
+	border: 1px solid var(--ja11y-accent);
+	border-radius: 0.5em;
+}
+
+.ja11y-panel .ja11y-grouplabel {
+	margin: 0;
+	padding: 0;
+	font-size: 0.875em;
+	font-weight: 600;
+	line-height: var(--a11y-lh, 1.25);
+	color: inherit;
+	letter-spacing: inherit;
+	text-transform: none;
+}
+
+/* Options: wrapping chips, each an icon or preview with its label, at least 2.75em tall. */
+.ja11y-panel .ja11y-options {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.375em;
+}
+
+.ja11y-panel .ja11y-option {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5em;
+	min-block-size: 2.75em;
+	padding: 0.25em 0.75em;
+	border: 1px solid var(--ja11y-line);
+	border-radius: 0.5em;
+	font-size: 0.875em;
+	line-height: var(--a11y-lh, 1.25);
+	cursor: pointer;
+}
+
+.ja11y-panel .ja11y-option:hover {
+	background: var(--a11y-hover, rgb(0 0 0 / 6%));
+}
+
+/* The chosen option: a thicker accent border and bold label, so it is not shown by colour alone. */
+.ja11y-panel .ja11y-option[aria-checked="true"] {
+	border-color: var(--ja11y-accent);
+	box-shadow: inset 0 0 0 2px var(--ja11y-accent);
+	font-weight: 700;
+}
+
+.ja11y-panel .ja11y-option[aria-disabled="true"],
+.ja11y-panel [aria-disabled="true"] .ja11y-option {
+	cursor: not-allowed;
+}
+
+.ja11y-panel .ja11y-sample {
+	flex-shrink: 0;
+}
+
+.ja11y-panel .ja11y-fonts .ja11y-sample:first-child {
+	font-size: 1.375em;
+}
+
+.ja11y-panel .ja11y-swatch .ja11y-sample {
+	padding: 0.125em 0.5em;
+	border: 1px solid #8f959e;
+	border-radius: 0.3125em;
+	font-weight: 700;
+}
+
+/* Line width preview: a bar as wide as the line. */
+.ja11y-panel .ja11y-bar {
+	display: block;
+	inline-size: 4em;
+	block-size: 0.5em;
+	border: 1px solid currentcolor;
+	border-radius: 0.25em;
+}
+
+.ja11y-panel .ja11y-barfill {
+	display: block;
+	block-size: 100%;
+	background: currentcolor;
+}
+
+/* Detail views replace the grid inside the panel. */
+.ja11y-panel .ja11y-view {
+	display: flex;
+	flex-direction: column;
+	gap: 0.625em;
+	padding: 0.625em;
+}
+
+.ja11y-panel .ja11y-viewhead {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5em;
+}
+
+.ja11y-panel .ja11y-viewtitle {
+	margin: 0;
+	padding: 0;
+	font-size: 1.0625em;
+	font-weight: 600;
+	line-height: var(--a11y-lh, 1.25);
+	color: inherit;
+	letter-spacing: inherit;
+	text-transform: none;
+}
+
+.ja11y-panel .ja11y-group {
+	display: flex;
+	flex-direction: column;
+	gap: 0.375em;
+}
+
+.ja11y-panel .ja11y-stepcontrols {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5em;
+}
+
+.ja11y-panel .ja11y-stepcontrols .ja11y-btn {
+	min-block-size: 2.75em;
+}
+
+.ja11y-panel .ja11y-btn[aria-disabled="true"] {
+	cursor: not-allowed;
+	opacity: 0.6;
+}
+
+.ja11y-panel .ja11y-stepfield {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25em;
+}
+
+.ja11y-panel .ja11y-stepvalue {
+	inline-size: 6em;
+	min-block-size: 2.75em;
+	padding: 0.25em 0.5em;
+	color: inherit;
+	background: transparent;
+	border: 1px solid currentcolor;
+	border-radius: 0.25em;
+	box-shadow: none;
+	text-align: end;
+}
+
+.ja11y-panel .ja11y-stepunit {
+	font-weight: 700;
+}
+
+.ja11y-panel .ja11y-stepsample {
+	margin: 0;
+	padding: 0.375em 0.625em;
+	border: 1px dashed var(--ja11y-line);
+	border-radius: 0.375em;
+	overflow-wrap: anywhere;
+}
+
+.ja11y-panel .ja11y-stepper .ja11y-bar {
+	inline-size: 100%;
+	max-inline-size: 16em;
+}
+
+.ja11y-panel .ja11y-sizepreview {
+	margin: 0;
+	padding: 0.625em;
+	border: 1px dashed var(--ja11y-line);
+	border-radius: 0.375em;
+}
+
+.ja11y-panel .ja11y-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5em;
+}
+
+/* Keyboard focus: a ring in the panel's text colour, so it shows on every scheme and differs from the
+   accent-coloured selected look. The user's own focus ring (section 11) replaces this one. */
+.ja11y-panel :focus-visible,
+.ja11y-readbar :focus-visible,
+.ja11y-launcher:focus-visible,
+.ja11y-trigger:focus-visible {
+	outline: 3px solid var(--ja11y-fg, currentcolor);
+	outline-offset: 2px;
+}
+
+.ja11y-panel .ja11y-lock,
+.ja11y-panel .ja11y-warn {
+	position: absolute;
+	inset-block-start: 0.1875rem;
+	inset-inline-end: 0.3125rem;
+	inline-size: 0.875rem;
+	block-size: 0.875rem;
+}
+
+.ja11y-panel .ja11y-warn {
+	color: var(--ja11y-warn);
+}
+
+/* Custom colour editor: part of the colour view, shown instead of the swatches. */
+.ja11y-panel .ja11y-editor {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	padding: 0.625rem 0 0;
+	font-size: 0.875rem;
+}
+
+.ja11y-panel .ja11y-edittitle {
+	margin: 0;
+	padding: 0;
+	font-size: 1em;
+	font-weight: 600;
+	line-height: var(--a11y-lh, 1.25);
+	color: inherit;
+	letter-spacing: inherit;
+	text-transform: none;
+}
+
+.ja11y-panel .ja11y-editor .ja11y-row {
+	align-items: center;
+	justify-content: space-between;
+	margin: 0;
+}
+
+.ja11y-panel .ja11y-editor .ja11y-exactrow {
+	justify-content: flex-start;
+}
+
+.ja11y-panel .ja11y-editor .ja11y-actions {
+	justify-content: flex-end;
+}
+
+.ja11y-panel .ja11y-editor input[type="color"] {
+	inline-size: 2.75rem;
+	block-size: 1.75rem;
+	padding: 0;
+	border: 1px solid #8f959e;
+	border-radius: 0.25rem;
+	background: transparent;
+	cursor: pointer;
+}
+
+.ja11y-panel .ja11y-editor input[type="checkbox"] {
+	inline-size: 1.125em;
+	block-size: 1.125em;
+}
+
+.ja11y-panel .ja11y-editor .ja11y-preview {
+	margin: 0;
+	padding: 0.625rem;
+	border: 1px solid var(--ja11y-line);
+	border-radius: 0.375rem;
+	font-size: 0.875rem;
+}
+
+.ja11y-panel .ja11y-editor .ja11y-ratio,
+.ja11y-panel .ja11y-editor .ja11y-protest {
+	margin: 0;
+	font-size: 0.8125rem;
+}
+
+.ja11y-panel .ja11y-editor .ja11y-protest {
+	color: var(--ja11y-warn);
+	font-weight: 600;
+}
+
+/* Forced colours replace border colours and backgrounds and drop shadows, which hid the active and chosen looks.
+   System colours are kept, so state uses them: a Highlight border; the line width bar keeps its fill. */
+@media (forced-colors: active) {
+
+	.ja11y-panel .ja11y-tile[data-active],
+	.ja11y-panel .ja11y-option[aria-checked="true"] {
+		border: 3px solid Highlight;
+	}
+
+	.ja11y-panel .ja11y-tile[aria-expanded="true"] {
+		border-block-end: 0.25em double Highlight;
+	}
+
+	.ja11y-panel .ja11y-barfill {
+		forced-color-adjust: none;
+		background: CanvasText;
+	}
+}
+
+/* 13b. Reading guide overlay (px: it is drawn over the page, not text): never takes pointer events or focus; above
+   the content, below the panel. */
+.ja11y-guide {
+	position: fixed;
+	inset: 0;
+	z-index: 99980;
+	pointer-events: none;
+}
+
+.ja11y-guide-ruler::after {
+	content: "";
+	position: absolute;
+	inset-inline: 0;
+	inset-block-start: calc(var(--ja11y-guide-y, 50vh) + 8px);
+	block-size: 3px;
+	background: #d6336c;
+}
+
+.ja11y-guide-mask {
+	background: linear-gradient(to bottom, rgb(0 0 0 / 55%) 0, rgb(0 0 0 / 55%) calc(var(--ja11y-guide-y, 50vh) - 36px), transparent calc(var(--ja11y-guide-y, 50vh) - 36px), transparent calc(var(--ja11y-guide-y, 50vh) + 36px), rgb(0 0 0 / 55%) calc(var(--ja11y-guide-y, 50vh) + 36px));
+}
+
+@media (forced-colors: active) {
+
+	.ja11y-guide-ruler::after {
+		background: Highlight;
+	}
+
+	/* Forced colours remove the mask's gradient, so the band's edges are marked with Highlight lines instead. */
+	.ja11y-guide-mask::before,
+	.ja11y-guide-mask::after {
+		content: "";
+		position: absolute;
+		inset-inline: 0;
+		block-size: 3px;
+		background: Highlight;
+	}
+
+	.ja11y-guide-mask::before {
+		inset-block-start: calc(var(--ja11y-guide-y, 50vh) - 36px);
+	}
+
+	.ja11y-guide-mask::after {
+		inset-block-start: calc(var(--ja11y-guide-y, 50vh) + 36px);
+	}
+}
+
+/* 14. Launcher. Sized and placed in rem so it grows with the user's text size (44px, 80px from the bottom, at
+   100%). z-index 777 keeps it below chat widgets and other docked panels. */
+.ja11y-launcher {
+	position: fixed;
+	inset-block-end: 5rem;
+	inset-inline-end: 24px;
+	z-index: 777;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: 2.75rem;
+	block-size: 2.75rem;
+	margin: 0;
+	padding: 0;
+	background: var(--ja11y-accent);
+	color: var(--ja11y-bg);
+	border: 2px solid var(--ja11y-bg);
+	border-radius: 50%;
+	box-shadow: 0 2px 6px rgb(0 0 0 / 30%);
+	font-size: 1.5rem;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.ja11y-launcher:hover {
+	background: var(--ja11y-accent);
+	color: var(--ja11y-bg);
+	filter: brightness(1.1);
+}
+
+.ja11y-launcher .ja11y-icon {
+	inline-size: 1em;
+	block-size: 1em;
+	vertical-align: 0;
+}
+
+.ja11y-launcher.ja11y-launcher-shifted {
+	inset-block-end: 9rem;
+}
+
+.ja11y-trigger .ja11y-icon,
+#wpadminbar .ja11y-ab-icon .ja11y-icon {
+	inline-size: 20px;
+	block-size: 20px;
+}
+
+#wpadminbar .ja11y-ab-icon {
+	display: inline-flex;
+	align-items: center;
+	block-size: 32px;
+	margin-inline-end: 6px;
+}
+
+#wpadminbar .ja11y-ab-icon::before {
+	content: none;
+}
+
+/* Below 768px the panel is a bottom sheet across the full width: it spans the viewport between its insets, because
+   100vw includes a classic (non-overlay) scrollbar and would put the panel's edge under it. */
+@media (max-width: 767.98px) {
+
+	.ja11y-panel {
+		inset-inline: 0;
+		inset-block-end: 0;
+		inline-size: auto;
+		max-inline-size: none;
+		max-block-size: 80vh;
+		border-radius: 0.625rem 0.625rem 0 0;
+	}
+}
+
+/* 15. Read-aloud bar: plugin UI, so it follows the user like the panel. */
+.ja11y-readbar {
+	position: fixed;
+	inset-block-end: 0.75rem;
+	inset-inline-start: 50%;
+	transform: translateX(-50%);
+	z-index: 99985;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.375rem;
+	align-items: center;
+	max-inline-size: calc(100vw - 24px);
+	margin: 0;
+	padding: 0.375rem 0.625rem;
+	font-size: 1rem;
+	line-height: 1.5;
+	text-align: start;
+	background: var(--ja11y-bg);
+	color: var(--ja11y-fg);
+	border: 1px solid var(--ja11y-line);
+	border-radius: 0.625rem;
+	box-shadow: 0 2px 10px rgb(0 0 0 / 20%);
+}
+
+.ja11y-readbar :where(button, select) {
+	font: inherit;
+	letter-spacing: inherit;
+	word-spacing: inherit;
+	margin: 0;
+}
+
+.ja11y-readbar .ja11y-rate {
+	display: flex;
+	gap: 0.375rem;
+	align-items: center;
+	margin: 0;
+}
+
+.ja11y-readbar select {
+	min-block-size: 2.25em;
+	padding: 0.125em 0.375em;
+	color: inherit;
+	background: var(--ja11y-bg);
+	border: 1px solid currentcolor;
+	border-radius: 0.25em;
+}

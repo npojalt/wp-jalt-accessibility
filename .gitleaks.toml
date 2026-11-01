@@ -1,0 +1,31 @@
+# gitleaks config: built-in rules + a rule for real e-mail addresses.
+# Commit only generic patterns here. Never commit a list of the real
+# identifiers (member names, IDs) you want to catch — that list is itself a leak.
+title = "jalt-accessibility gitleaks config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "email-address"
+description = "E-mail address (possible personal data in fixtures/docs)"
+regex = '''[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'''
+tags = ["pii"]
+  [rules.allowlist]
+  # Reserved example domains (RFC 2606/6761) and WordPress boilerplate.
+  regexes = [
+    '''@(example\.(com|org|net)|[A-Za-z0-9.-]+\.(test|example|invalid|localhost))''',
+    '''@wordpress\.org''',
+    '''noreply@github\.com''',
+    # Public authorship credits in file headers and the readme.
+    '''adam@wisecat\.net''',
+    '''ponlawat_w@outlook\.co\.th''',
+    '''bartlomiej\.jencz@p\.lodz\.pl''',
+  ]
+
+[allowlist]
+description = "Paths that never contain real data"
+paths = [
+  '''composer\.lock''',
+  '''package-lock\.json''',
+]

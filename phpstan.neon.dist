@@ -1,0 +1,10 @@
+# szepeviktor/phpstan-wordpress and phpstan-deprecation-rules are loaded
+# automatically by phpstan/extension-installer.
+parameters:
+	level: 5
+	phpVersion: 80100          # = Requires PHP
+	paths:
+		- jalt-accessibility.php
+		- uninstall.php
+		- src/
+	treatPhpDocTypesAsCertain: false

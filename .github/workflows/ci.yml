@@ -1,0 +1,286 @@
+# CI — runs on every push to any branch, on pull requests and in the merge queue.
+# Built from the wp-plugin-ci kit.
+# Tier 1 jobs: php-lint, phpcs, metadata, secrets, actionlint, commit-messages, phpunit.
+# Tier 2 jobs: zizmor, hygiene, audit, phpstan, i18n, js (lint + unit tests).
+# Actions are pinned to commit SHAs; Dependabot keeps them current.
+name: CI
+
+on:
+  push:
+  pull_request:
+  merge_group:            # needed if the repo uses a merge queue with required checks
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  MIN_PHP: '8.1'
+
+jobs:
+  # ---------------------------------------------------------------- fast checks
+  php-lint:
+    name: PHP lint (${{ matrix.php }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.1', '8.4']   # lowest supported, and the dev site's; 8.5 runs in the weekly canary
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
+      - run: composer lint
+
+  phpcs:
+    name: PHPCS (WPCS + PHPCompatibilityWP)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: ${{ env.MIN_PHP }}
+          coverage: none
+          tools: cs2pr
+      - uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
+      - run: vendor/bin/phpcs -q --report=checkstyle | cs2pr
+
+  metadata:
+    name: Plugin metadata consistency
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: bash bin/check-metadata.sh --warn-tested
+        env:
+          VERSION_CONSTANT: VERSION
+
+  secrets:
+    name: Secret / PII scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0          # scan full history, not just the tip
+          persist-credentials: false
+      - name: gitleaks
+        run: |
+          GL_VERSION=8.30.1
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${GL_VERSION}"
+          curl -sSfLO "$base/gitleaks_${GL_VERSION}_linux_x64.tar.gz"
+          curl -sSfL "$base/gitleaks_${GL_VERSION}_checksums.txt" \
+            | grep " gitleaks_${GL_VERSION}_linux_x64.tar.gz\$" | sha256sum -c -
+          tar -xzf "gitleaks_${GL_VERSION}_linux_x64.tar.gz" gitleaks
+          ./gitleaks git --config .gitleaks.toml --redact --verbose .
+
+  actionlint:
+    name: Workflow lint (actionlint)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: actionlint
+        run: |
+          AL_VERSION=1.7.12
+          base="https://github.com/rhysd/actionlint/releases/download/v${AL_VERSION}"
+          curl -sSfLO "$base/actionlint_${AL_VERSION}_linux_amd64.tar.gz"
+          curl -sSfL "$base/actionlint_${AL_VERSION}_checksums.txt" \
+            | grep " actionlint_${AL_VERSION}_linux_amd64.tar.gz\$" | sha256sum -c -
+          tar -xzf "actionlint_${AL_VERSION}_linux_amd64.tar.gz" actionlint
+          ./actionlint -color
+
+  zizmor:
+    name: Workflow security (zizmor)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: pipx run zizmor==1.31.1 --format=github .github/workflows
+
+  commit-messages:
+    name: Commit-message policy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check pushed commits
+        env:
+          BEFORE: ${{ github.event.before }}
+          HEAD: ${{ github.sha }}
+        run: |
+          if [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ] \
+            && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then RANGE="$BEFORE..$HEAD"
+          elif git rev-parse -q --verify "$HEAD~20" >/dev/null; then RANGE="$HEAD~20..$HEAD"
+          else RANGE="$HEAD"; fi     # new branch / force-push / short history: all ancestors
+          bash bin/check-commit-messages.sh "$RANGE"
+
+  hygiene:
+    name: Repo hygiene
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: No committed junk
+        run: |
+          bad=$(git ls-files | grep -E '(^|/)(\.phpunit\.result\.cache|\.DS_Store|\.env$|vendor/|node_modules/)|\.zip$' || true)
+          if [ -n "$bad" ]; then echo "::error::Files that must not be committed:"; echo "$bad"; exit 1; fi
+      - name: No BOM / CRLF in PHP
+        run: |
+          bad=$(git ls-files '*.php' | xargs -r grep -lI $'^\xEF\xBB\xBF\|\r$' || true)
+          if [ -n "$bad" ]; then echo "::error::BOM or CRLF in:"; echo "$bad"; exit 1; fi
+      # The upstream binary, not the npm wrapper: npm 7.x needs Node 24 and
+      # crashes on older Node with exit 0, and 6.x fails to fetch its binary.
+      - name: EditorConfig
+        run: |
+          EC_VERSION=4.0.2
+          base="https://github.com/editorconfig-checker/editorconfig-checker/releases/download/v${EC_VERSION}"
+          (
+            cd "$RUNNER_TEMP"   # keep the download out of the tree being checked
+            curl -sSfLO "$base/editorconfig-checker-linux-amd64.tar.gz"
+            curl -sSfL "$base/checksums.txt" | grep ' editorconfig-checker-linux-amd64.tar.gz$' | sha256sum -c -
+            tar -xzf editorconfig-checker-linux-amd64.tar.gz editorconfig-checker
+          )
+          "$RUNNER_TEMP/editorconfig-checker"
+      - name: Spelling
+        uses: crate-ci/typos@7f9d0819ca1c008ade73f4b41fa9d258d48f605b # v1.51.1
+      - name: ShellCheck bin/ (vendored install-wp-tests.sh excluded)
+        run: find bin -name '*.sh' ! -name install-wp-tests.sh -print0 | xargs -0 -r shellcheck
+
+  audit:
+    name: Dependency audit + licences
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: ${{ env.MIN_PHP }}
+          coverage: none
+      - run: composer validate --strict
+      - uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
+      - run: composer audit
+      - name: Runtime composer licences are GPL-compatible
+        run: |
+          bad=$(composer licenses --no-dev --format=json \
+            | jq -r '.dependencies | to_entries[] | select([.value.license[]] | map(test("^(MIT|BSD-2-Clause|BSD-3-Clause|ISC|GPL-2\\.0|GPL-2\\.0-or-later|GPL-3\\.0-or-later|LGPL-2\\.1|LGPL-2\\.1-or-later|LGPL-3\\.0-or-later)$")) | any | not) | "\(.key): \(.value.license | join(","))"')
+          if [ -n "$bad" ]; then echo "::error::Check licence compatibility:"; echo "$bad"; exit 1; fi
+
+  # ------------------------------------------------------------ static analysis
+  phpstan:
+    name: PHPStan
+    needs: [php-lint]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: ${{ env.MIN_PHP }}
+          coverage: none
+      - uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
+      - run: vendor/bin/phpstan analyse --no-progress --error-format=github --memory-limit=1G
+
+  i18n:
+    name: i18n (POT generation)
+    needs: [php-lint]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: ${{ env.MIN_PHP }}
+          coverage: none
+          tools: wp-cli
+      - run: wp i18n make-pot . "$RUNNER_TEMP/jalt-accessibility.pot" --slug=jalt-accessibility --exclude=vendor,node_modules,tests
+
+  js:
+    name: JS/CSS lint and unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint:js
+      - run: npm run lint:css
+      - run: npm run test:js
+
+  # ---------------------------------------------------------------------- tests
+  phpunit:
+    name: PHPUnit PHP ${{ matrix.php }} / WP ${{ matrix.wp }} / ${{ matrix.db }}
+    needs: [php-lint, phpcs]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # The declared floor (WordPress 6.4 supports PHP up to 8.3), and current
+          # WordPress on the newest PHP, on both database flavours.
+          - { php: '8.1', wp: '6.4', db: 'mysql:8.0' }
+          - { php: '8.3', wp: '6.4', db: 'mariadb:11.8' }
+          - { php: '8.4', wp: latest, db: 'mariadb:11.8' }
+          - { php: '8.4', wp: latest, db: 'mysql:8.0' }
+    services:
+      database:
+        image: ${{ matrix.db }}
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MARIADB_ROOT_PASSWORD: root
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot || healthcheck.sh --connect"
+          --health-interval=10s --health-timeout=5s --health-retries=10
+    env:
+      WP_TESTS_DIR: /tmp/wordpress-tests-lib
+      WP_CORE_DIR: /tmp/wordpress
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mysqli, mbstring, intl, zip
+          coverage: none
+          ini-values: error_reporting=E_ALL, display_errors=On
+      - uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
+      - name: Install WP test suite (curl + tar; creates the DB)
+        run: bash bin/install-wp-tests.sh wordpress_test root root 127.0.0.1 ${{ matrix.wp }}
+      - run: vendor/bin/phpunit

@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "jalt-accessibility/launcher",
+	"version": "0.1.0",
+	"title": "Accessibility button",
+	"category": "widgets",
+	"icon": "universal-access-alt",
+	"description": "A button that opens the accessibility settings panel.",
+	"keywords": [ "accessibility", "a11y", "toolbar" ],
+	"textdomain": "jalt-accessibility",
+	"attributes": {
+		"label": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "left", "center", "right" ]
+	},
+	"editorScript": "file:./editor.js"
+}

@@ -1,0 +1,25 @@
+{
+	"name": "jalt-accessibility",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Development tooling for the JALT Accessibility plugin (the plugin itself is not built).",
+	"license": "GPL-3.0-or-later",
+	"author": "Adam Jenkins <adam@wisecat.net>",
+	"engines": {
+		"node": ">=22.22"
+	},
+	"scripts": {
+		"env:start": "wp-env start",
+		"env:stop": "wp-env stop",
+		"lint:js": "wp-scripts lint-js assets/js blocks tests/js tests/e2e playwright.config.js",
+		"lint:css": "wp-scripts lint-style \"assets/css/**/*.css\"",
+		"test:js": "node --test tests/js/*.test.js",
+		"test:e2e": "playwright test"
+	},
+	"devDependencies": {
+		"@axe-core/playwright": "^4.14.0",
+		"@playwright/test": "1.64.0",
+		"@wordpress/env": "^12.0.0",
+		"@wordpress/scripts": "^37.0.0"
+	}
+}

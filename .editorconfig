@@ -1,0 +1,22 @@
+# WordPress coding style whitespace (tabs; JSON on tabs too, as in core).
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = tab
+
+[*.{yml,yaml}]
+indent_style = space
+indent_size = 2
+
+[*.toml]
+indent_style = space
+indent_size = 2
+
+# Markdown nests lists and code blocks with spaces; trailing spaces are line breaks.
+[*.md]
+indent_style = unset
+trim_trailing_whitespace = false

@@ -1,0 +1,6 @@
+{
+	"SpacesAfterTabs": true,
+	"Exclude": [
+		"bin/install-wp-tests\\.sh$"
+	]
+}

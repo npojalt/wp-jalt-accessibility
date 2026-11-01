@@ -1,0 +1,820 @@
+# Copyright (C) 2026 Adam Jenkins
+# This file is distributed under the GPL-3.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: JALT Accessibility 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/jalt-accessibility\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-01T01:43:39+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: jalt-accessibility\n"
+
+#. Plugin Name of the plugin
+#: jalt-accessibility.php
+#: src/Admin.php:51
+#: src/Admin.php:52
+#: src/Privacy.php:141
+msgid "JALT Accessibility"
+msgstr ""
+
+#. Description of the plugin
+#: jalt-accessibility.php
+msgid "A front-end accessibility toolbar: every visitor can adjust text size, fonts, spacing, colours, motion and more, across the whole site."
+msgstr ""
+
+#. Author of the plugin
+#: jalt-accessibility.php
+msgid "Adam Jenkins"
+msgstr ""
+
+#: src/Admin.php:67
+msgid "Settings"
+msgstr ""
+
+#: src/Admin.php:87
+msgid "Panel"
+msgstr ""
+
+#: src/Admin.php:88
+msgid "How users open the panel"
+msgstr ""
+
+#: src/Admin.php:89
+msgid "Keyboard shortcut Alt+A"
+msgstr ""
+
+#: src/Admin.php:90
+msgid "Limits of number settings"
+msgstr ""
+
+#: src/Admin.php:92
+msgid "Features and site defaults"
+msgstr ""
+
+#: src/Admin.php:93
+msgid "Features"
+msgstr ""
+
+#: src/Admin.php:95
+msgid "Fonts, colour schemes and profiles"
+msgstr ""
+
+#: src/Admin.php:96
+#: src/Admin.php:246
+msgid "Fonts users may choose"
+msgstr ""
+
+#: src/Admin.php:97
+msgid "Site colour schemes"
+msgstr ""
+
+#: src/Admin.php:98
+#: assets/js/toolbar.js:1607
+msgid "Profiles"
+msgstr ""
+
+#: src/Admin.php:118
+msgid "Floating button and admin bar"
+msgstr ""
+
+#: src/Admin.php:119
+msgid "Floating button only"
+msgstr ""
+
+#: src/Admin.php:120
+msgid "Admin bar only (visitors who are not logged in still get the floating button)"
+msgstr ""
+
+#: src/Admin.php:127
+msgid "The panel can also be opened from a menu: add a custom link to #jalt-accessibility. The \"Accessibility button\" block and the [jalt_accessibility] shortcode add a button anywhere."
+msgstr ""
+
+#: src/Admin.php:139
+msgid "Open and close the panel with Alt+A."
+msgstr ""
+
+#: src/Admin.php:150
+msgid "Unlimited, including negative spacing"
+msgstr ""
+
+#: src/Admin.php:151
+msgid "Non-negative: no negative spacing, no line height under 1.0"
+msgstr ""
+
+#: src/Admin.php:158
+msgid "Text size, line height, letter spacing, word spacing and line width have no fixed list of values: users step them up and down or type a number. Unlimited lets users choose any value down to the smallest the plugin supports, including negative letter and word spacing, which squeezes text together, and a line height under 1.0, which makes lines overlap. Non-negative stops spacing below zero, line height below 1.0, text size below 10% and line width below 10 characters. Changing this does not rewrite values users have already saved: a saved value outside the new limits is ignored, and the site default is used instead."
+msgstr ""
+
+#: src/Admin.php:169
+msgid "Turn features on or off and set their order in the panel (lower numbers first). The site default is the starting value for everyone; a locked tile always uses it. Line height, letter spacing and word spacing share the Spacing tile and its lock."
+msgstr ""
+
+#: src/Admin.php:185
+msgid "Order"
+msgstr ""
+
+#: src/Admin.php:186
+msgid "Feature"
+msgstr ""
+
+#: src/Admin.php:187
+msgid "Enabled"
+msgstr ""
+
+#: src/Admin.php:188
+#: src/Feature/Feature.php:182
+#: assets/js/toolbar.js:813
+#: assets/js/toolbar.js:1038
+msgid "Site default"
+msgstr ""
+
+#: src/Admin.php:189
+msgid "Lock"
+msgstr ""
+
+#. translators: %s: feature name
+#: src/Admin.php:195
+#, php-format
+msgid "Order of %s"
+msgstr ""
+
+#. translators: %s: feature name
+#: src/Admin.php:197
+#, php-format
+msgid "Enable %s"
+msgstr ""
+
+#. translators: 1: smallest value, 2: largest value, 3: what the number means
+#: src/Admin.php:208
+#, php-format
+msgid "Leave empty for the normal value. Otherwise a whole number from %1$d to %2$d: %3$s."
+msgstr ""
+
+#. translators: %s: tile name
+#: src/Admin.php:229
+#, php-format
+msgid "Lock %s"
+msgstr ""
+
+#: src/Admin.php:252
+msgid "The built-in fonts offered in the panel's Font view. The site font is always offered, and so is every uploaded font. A user who chose a font that is no longer offered gets the site default."
+msgstr ""
+
+#: src/Admin.php:264
+msgid "Extra schemes offered to users, as a JSON list such as [{\"name\": \"Forest\", \"bg\": \"#0b1d12\", \"text\": \"#f2f7f3\", \"link\": \"#ffe9a0\"}]. Each one must reach 7:1 for text and links on every surface shade."
+msgstr ""
+
+#: src/Admin.php:276
+msgid "Profiles offered as one-click bundles, as a JSON object such as {\"reading\": {\"name\": \"Easy reading\", \"values\": {\"size\": \"150\", \"font\": \"readable\"}}}. Leave empty to use the shipped profiles (Dyslexia, Low vision, Focus, Seizure-safe). Invalid feature values are ignored, and locked features are skipped."
+msgstr ""
+
+#: src/Admin.php:343
+msgid "Profiles: enter a JSON object of {\"id\": {\"name\": \"...\", \"values\": {\"feature\": \"value\"}}}, or leave it empty."
+msgstr ""
+
+#. translators: 1: feature name, 2: smallest value, 3: largest value
+#: src/Admin.php:368
+#, php-format
+msgid "%1$s: enter a whole number from %2$d to %3$d, or leave it empty."
+msgstr ""
+
+#. translators: %s: feature name
+#: src/Admin.php:370
+#, php-format
+msgid "%s: that site default is not available."
+msgstr ""
+
+#: src/Admin.php:386
+msgid "Site colour schemes: enter a JSON list of {\"name\", \"bg\", \"text\", \"link\"} with #rrggbb colours."
+msgstr ""
+
+#. translators: 1: scheme name, 2: "text" or "link", 3: contrast ratio, 4: surface name
+#: src/Admin.php:411
+#, php-format
+msgid "%1$s: %2$s is %3$s:1 on the %4$s shade, which is below 7:1."
+msgstr ""
+
+#: src/Admin.php:455
+msgid "Fonts updated."
+msgstr ""
+
+#. translators: %d: number of files
+#: src/Admin.php:461
+#, php-format
+msgid "%d file was not accepted: only .woff2, .woff, .ttf and .otf font files named with letters, digits, spaces, dots, hyphens and underscores, up to 20 files."
+msgid_plural "%d files were not accepted: only .woff2, .woff, .ttf and .otf font files named with letters, digits, spaces, dots, hyphens and underscores, up to 20 files."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin.php:474
+msgid "Uploaded fonts"
+msgstr ""
+
+#: src/Admin.php:475
+msgid "Font files (.woff2, .woff, .ttf or .otf, up to 20) offered in the panel's Font view as extra fonts. The file name sets the family and face: the part before the first hyphen or underscore is the family name; a rest containing \"Bold\" makes a bold face, otherwise a regular one, and a rest containing \"Italic\" or \"Oblique\" makes it italic. For example, Family-Regular.woff2, Family-Italic.woff2, Family-Bold.woff2 and Family-BoldItalic.woff2 make one font, Family, with all four faces. Names may use only letters, digits, spaces, dots, hyphens and underscores; other files are refused. Check that each font's licence allows serving it on the web. Delete a file to stop offering it."
+msgstr ""
+
+#: src/Admin.php:481
+msgid "Delete fonts"
+msgstr ""
+
+#. translators: %s: font file name
+#: src/Admin.php:485
+#, php-format
+msgid "Delete %s"
+msgstr ""
+
+#: src/Admin.php:489
+msgid "No fonts uploaded."
+msgstr ""
+
+#: src/Admin.php:491
+msgid "Add font files"
+msgstr ""
+
+#: src/Admin.php:493
+msgid "Update fonts"
+msgstr ""
+
+#: src/Admin.php:504
+msgid "Sorry, you are not allowed to manage fonts."
+msgstr ""
+
+#: src/Feature/Align.php:67
+msgid "Alignment"
+msgstr ""
+
+#: src/Feature/Align.php:78
+msgid "Left"
+msgstr ""
+
+#: src/Feature/Align.php:79
+msgid "Centre"
+msgstr ""
+
+#: src/Feature/Align.php:80
+msgid "Right"
+msgstr ""
+
+#: src/Feature/Align.php:81
+msgid "Justified"
+msgstr ""
+
+#: src/Feature/Colour.php:65
+msgid "Colours"
+msgstr ""
+
+#: src/Feature/Colour.php:94
+msgid "High contrast"
+msgstr ""
+
+#: src/Feature/Colour.php:95
+msgid "Yellow on black"
+msgstr ""
+
+#: src/Feature/Colour.php:96
+msgid "Black on white"
+msgstr ""
+
+#: src/Feature/Colour.php:97
+msgid "Cream"
+msgstr ""
+
+#: src/Feature/Colour.php:98
+msgid "Dark"
+msgstr ""
+
+#: src/Feature/Colour.php:99
+msgid "Custom"
+msgstr ""
+
+#. translators: %d: number of the site colour scheme, from 1
+#: src/Feature/Colour.php:160
+#, php-format
+msgid "Site scheme %d"
+msgstr ""
+
+#: src/Feature/Cursor.php:65
+msgid "Cursor"
+msgstr ""
+
+#: src/Feature/Cursor.php:75
+#: src/Feature/Focus.php:75
+msgid "Standard"
+msgstr ""
+
+#: src/Feature/Cursor.php:76
+msgid "Large"
+msgstr ""
+
+#: src/Feature/Cursor.php:77
+msgid "Extra large"
+msgstr ""
+
+#: src/Feature/Focus.php:65
+msgid "Focus ring"
+msgstr ""
+
+#: src/Feature/Focus.php:76
+msgid "Strong"
+msgstr ""
+
+#: src/Feature/Focus.php:77
+msgid "Extra thick"
+msgstr ""
+
+#: src/Feature/Font.php:70
+msgid "Font"
+msgstr ""
+
+#: src/Feature/Font.php:81
+msgid "Sans-serif (device)"
+msgstr ""
+
+#: src/Feature/Font.php:82
+msgid "Serif (device)"
+msgstr ""
+
+#: src/Feature/Font.php:83
+msgid "Monospace (device)"
+msgstr ""
+
+#: src/Feature/Font.php:84
+msgid "Atkinson Hyperlegible"
+msgstr ""
+
+#: src/Feature/Font.php:85
+msgid "Lexend"
+msgstr ""
+
+#: src/Feature/Font.php:86
+msgid "OpenDyslexic Alta"
+msgstr ""
+
+#: src/Feature/Font.php:87
+msgid "Comic Neue"
+msgstr ""
+
+#: src/Feature/Font.php:88
+msgid "Japanese UD Gothic"
+msgstr ""
+
+#: src/Feature/Font.php:89
+msgid "Japanese UD Mincho"
+msgstr ""
+
+#: src/Feature/Font.php:90
+msgid "Japanese textbook"
+msgstr ""
+
+#: src/Feature/Guide.php:65
+msgid "Guide"
+msgstr ""
+
+#: src/Feature/Guide.php:75
+#: src/Feature/Links.php:76
+#: src/Feature/Read.php:74
+msgid "Off"
+msgstr ""
+
+#: src/Feature/Guide.php:76
+msgid "Reading ruler"
+msgstr ""
+
+#: src/Feature/Guide.php:77
+msgid "Reading mask"
+msgstr ""
+
+#: src/Feature/Images.php:65
+msgid "Images"
+msgstr ""
+
+#: src/Feature/Images.php:75
+msgid "Shown"
+msgstr ""
+
+#: src/Feature/Images.php:76
+msgid "Hidden, alt text shown"
+msgstr ""
+
+#: src/Feature/Images.php:77
+msgid "Dimmed"
+msgstr ""
+
+#: src/Feature/LetterSpacing.php:73
+msgid "Letter spacing"
+msgstr ""
+
+#: src/Feature/LetterSpacing.php:91
+#: src/Feature/WordSpacing.php:91
+msgctxt "CSS unit of letter and word spacing"
+msgid "em"
+msgstr ""
+
+#: src/Feature/LetterSpacing.php:100
+msgid "hundredths of an em (12 means 0.12 em; below zero squeezes letters together)"
+msgstr ""
+
+#: src/Feature/LineHeight.php:73
+msgid "Line height"
+msgstr ""
+
+#: src/Feature/LineHeight.php:91
+msgid "hundredths of the text size (180 means a line height of 1.8; under 100 overlaps lines)"
+msgstr ""
+
+#: src/Feature/Links.php:66
+#: assets/js/toolbar.js:1321
+msgid "Links"
+msgstr ""
+
+#: src/Feature/Links.php:77
+msgid "Underlined"
+msgstr ""
+
+#: src/Feature/Links.php:78
+msgid "Underline and outline"
+msgstr ""
+
+#: src/Feature/Links.php:79
+msgid "Highlighted"
+msgstr ""
+
+#: src/Feature/Motion.php:64
+msgid "Motion"
+msgstr ""
+
+#: src/Feature/Motion.php:74
+msgid "On"
+msgstr ""
+
+#: src/Feature/Motion.php:75
+msgid "Stopped"
+msgstr ""
+
+#: src/Feature/Narrow.php:67
+msgid "Line width"
+msgstr ""
+
+#: src/Feature/Narrow.php:76
+msgid "Full width"
+msgstr ""
+
+#. translators: %s: a number of characters per line
+#: src/Feature/Narrow.php:87
+#: assets/js/toolbar.js:303
+#, php-format,js-format
+msgid "%s characters"
+msgstr ""
+
+#: src/Feature/Narrow.php:96
+msgid "characters"
+msgstr ""
+
+#: src/Feature/Narrow.php:105
+msgid "characters per line"
+msgstr ""
+
+#: src/Feature/Read.php:64
+#: assets/js/effects.js:505
+msgid "Read"
+msgstr ""
+
+#: src/Feature/Read.php:75
+msgid "Read aloud bar shown"
+msgstr ""
+
+#: src/Feature/Registry.php:107
+msgid "Spacing"
+msgstr ""
+
+#: src/Feature/Saturation.php:66
+msgid "Saturation"
+msgstr ""
+
+#: src/Feature/Saturation.php:76
+msgid "Normal"
+msgstr ""
+
+#: src/Feature/Saturation.php:77
+msgid "Low"
+msgstr ""
+
+#: src/Feature/Saturation.php:78
+msgid "Greyscale"
+msgstr ""
+
+#: src/Feature/Saturation.php:79
+msgid "High"
+msgstr ""
+
+#: src/Feature/Size.php:64
+msgid "Text size"
+msgstr ""
+
+#. translators: %s: a percentage of the normal text size, e.g. 150
+#: src/Feature/Size.php:84
+#: assets/js/toolbar.js:298
+#, php-format,js-format
+msgid "%s%%"
+msgstr ""
+
+#: src/Feature/Size.php:93
+msgctxt "unit of the text size field"
+msgid "%"
+msgstr ""
+
+#: src/Feature/Size.php:102
+msgid "percent of the normal text size (100 is normal)"
+msgstr ""
+
+#: src/Feature/WordSpacing.php:73
+msgid "Word spacing"
+msgstr ""
+
+#: src/Feature/WordSpacing.php:100
+msgid "hundredths of an em (16 means 0.16 em; below zero squeezes words together)"
+msgstr ""
+
+#: src/Front.php:298
+#: src/Front.php:326
+#: src/Front.php:374
+#: src/Privacy.php:41
+#: src/Privacy.php:55
+#: src/Privacy.php:97
+#: blocks/launcher/editor.js:21
+msgid "Accessibility settings"
+msgstr ""
+
+#: src/Front.php:322
+#: assets/js/toolbar.js:1577
+msgid "Accessibility"
+msgstr ""
+
+#: src/Privacy.php:98
+msgid "Your chosen values for the accessibility settings."
+msgstr ""
+
+#: src/Privacy.php:140
+msgid "This site offers an accessibility toolbar. The settings you choose in it (such as text size, font, colours and motion) are kept in a first-party cookie named jalt_a11y in your browser for one year, so that pages can show your settings before they appear. Visitors who are not logged in keep their settings in this cookie only; nothing is stored on the server for them. If you are logged in, your settings are also stored with your user account, and the cookie holds a copy of them; it is removed when you log out."
+msgstr ""
+
+#: src/Profiles.php:56
+msgid "Dyslexia"
+msgstr ""
+
+#: src/Profiles.php:57
+msgid "Low vision"
+msgstr ""
+
+#: src/Profiles.php:58
+msgid "Focus"
+msgstr ""
+
+#: src/Profiles.php:59
+msgid "Seizure-safe"
+msgstr ""
+
+#: src/Rest.php:107
+msgid "Settings for visitors who are not logged in are kept in this browser only."
+msgstr ""
+
+#: src/Rest.php:186
+#: assets/js/toolbar.js:930
+msgid "This setting is set by your site administrator."
+msgstr ""
+
+#: src/Rest.php:195
+msgid "This value is not allowed."
+msgstr ""
+
+#: assets/js/effects.js:486
+msgid "Read aloud"
+msgstr ""
+
+#: assets/js/effects.js:500
+msgid "Speed"
+msgstr ""
+
+#: assets/js/effects.js:506
+msgid "Stop"
+msgstr ""
+
+#: assets/js/effects.js:509
+msgid "Restart"
+msgstr ""
+
+#: assets/js/effects.js:528
+msgid "No speech voice is available in this browser."
+msgstr ""
+
+#. translators: %s: line height, e.g. 1.5
+#: assets/js/toolbar.js:794
+#, js-format
+msgid "Line %s"
+msgstr ""
+
+#. translators: %s: letter spacing in em, e.g. 0.12
+#: assets/js/toolbar.js:801
+#, js-format
+msgid "Letter %s"
+msgstr ""
+
+#. translators: %s: word spacing in em, e.g. 0.16
+#: assets/js/toolbar.js:807
+#, js-format
+msgid "Word %s"
+msgstr ""
+
+#: assets/js/toolbar.js:830
+msgid "Controlled by your device"
+msgstr ""
+
+#: assets/js/toolbar.js:918
+msgid "All settings"
+msgstr ""
+
+#: assets/js/toolbar.js:984
+msgid "Aa Bb Cc Dd"
+msgstr ""
+
+#: assets/js/toolbar.js:1015
+msgid "Smaller"
+msgstr ""
+
+#: assets/js/toolbar.js:1016
+msgid "Less"
+msgstr ""
+
+#: assets/js/toolbar.js:1032
+msgid "Larger"
+msgstr ""
+
+#: assets/js/toolbar.js:1033
+msgid "More"
+msgstr ""
+
+#: assets/js/toolbar.js:1117
+msgid "Quick picks"
+msgstr ""
+
+#: assets/js/toolbar.js:1131
+#: assets/js/toolbar.js:1163
+#: assets/js/toolbar.js:1202
+msgid "Aa"
+msgstr ""
+
+#: assets/js/toolbar.js:1145
+msgid "The quick brown fox jumps over the lazy dog."
+msgstr ""
+
+#: assets/js/toolbar.js:1265
+#: assets/js/toolbar.js:1310
+msgid "Custom colours"
+msgstr ""
+
+#: assets/js/toolbar.js:1288
+msgid "a link"
+msgstr ""
+
+#: assets/js/toolbar.js:1291
+msgid "Sample text with"
+msgstr ""
+
+#: assets/js/toolbar.js:1305
+msgid "Apply"
+msgstr ""
+
+#: assets/js/toolbar.js:1313
+msgid "Background"
+msgstr ""
+
+#: assets/js/toolbar.js:1317
+msgid "Text"
+msgstr ""
+
+#: assets/js/toolbar.js:1329
+msgid "Use my exact colours"
+msgstr ""
+
+#: assets/js/toolbar.js:1339
+msgid "Cancel"
+msgstr ""
+
+#. translators: %s: contrast ratio, e.g. 1.05
+#: assets/js/toolbar.js:1394
+#, js-format
+msgid "These colours are almost invisible together (%s:1). Choose colours further apart."
+msgstr ""
+
+#. translators: 1: contrast ratio of the text, 2: contrast ratio of links
+#: assets/js/toolbar.js:1407
+#, js-format
+msgid "Text %1$s:1 · Links %2$s:1"
+msgstr ""
+
+#. translators: %s: the adjusted background, text and link colours
+#: assets/js/toolbar.js:1416
+#, js-format
+msgid "Adjusted to reach 7:1: %s"
+msgstr ""
+
+#. translators: 1: contrast ratio of the text, 2: contrast ratio of links
+#: assets/js/toolbar.js:1425
+#, js-format
+msgid "Text %1$s:1, links %2$s:1: below the 7:1 recommended for readability. Your exact colours will be used."
+msgstr ""
+
+#. translators: %s: name of a setting
+#: assets/js/toolbar.js:1477
+#: assets/js/toolbar.js:1695
+#: assets/js/toolbar.js:1933
+#, js-format
+msgid "Your change to %s could not be saved."
+msgstr ""
+
+#. translators: 1: name of a setting, 2: its new value
+#: assets/js/toolbar.js:1514
+#: assets/js/toolbar.js:1719
+#, js-format
+msgid "%1$s: %2$s"
+msgstr ""
+
+#: assets/js/toolbar.js:1583
+#: assets/js/toolbar.js:1937
+msgid "Reset All"
+msgstr ""
+
+#: assets/js/toolbar.js:1591
+msgid "Close accessibility settings"
+msgstr ""
+
+#: assets/js/toolbar.js:1625
+msgid "Undo"
+msgstr ""
+
+#: assets/js/toolbar.js:1629
+msgid "Started from your device settings."
+msgstr ""
+
+#. translators: 1: what was typed, 2: name of a setting, 3: smallest value, 4: largest value
+#: assets/js/toolbar.js:1857
+#, js-format
+msgid "%1$s was not applied to %2$s: enter a number from %3$s to %4$s."
+msgstr ""
+
+#: assets/js/toolbar.js:1901
+msgid "Replace your current settings with this profile?"
+msgstr ""
+
+#. translators: %s: name of a profile
+#: assets/js/toolbar.js:1917
+#, js-format
+msgid "Profile applied: %s"
+msgstr ""
+
+#: assets/js/toolbar.js:1953
+msgid "All settings are back to the site defaults."
+msgstr ""
+
+#: blocks/launcher/editor.js:30
+msgid "Button"
+msgstr ""
+
+#: blocks/launcher/editor.js:32
+msgid "Button text"
+msgstr ""
+
+#: blocks/launcher/editor.js:33
+msgid "Leave empty for \"Accessibility settings\"."
+msgstr ""
+
+#: blocks/launcher/block.json
+msgctxt "block title"
+msgid "Accessibility button"
+msgstr ""
+
+#: blocks/launcher/block.json
+msgctxt "block description"
+msgid "A button that opens the accessibility settings panel."
+msgstr ""
+
+#: blocks/launcher/block.json
+msgctxt "block keyword"
+msgid "accessibility"
+msgstr ""
+
+#: blocks/launcher/block.json
+msgctxt "block keyword"
+msgid "a11y"
+msgstr ""
+
+#: blocks/launcher/block.json
+msgctxt "block keyword"
+msgid "toolbar"
+msgstr ""

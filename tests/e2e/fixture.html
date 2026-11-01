@@ -1,0 +1,20 @@
+<!-- wp:html -->
+<div data-test="fixture">
+<p data-test="px" style="font-size: 20px">Twenty pixels <span data-test="nested" style="font-size: 10px">and ten nested</span></p>
+<p data-test="pt" style="font-size: 12pt; line-height: 18pt">Twelve points</p>
+<p data-test="keyword" style="font-size: small">A small keyword</p>
+<div data-test="box" style="height: 40px; overflow: hidden">A fixed-height box</div>
+<p><img data-test="tallimg" src="/wp-includes/images/w-logo-blue.png" alt="" style="height: 30px"></p>
+<div data-test="editable" contenteditable="true" style="font-size: 20px">Editable text</div>
+<p data-test="authored" style="color: #eeeeee; background: #fafafa">A pale pasted highlight</p>
+<p><font data-test="font" color="#cccccc">Legacy font colour</font></p>
+<p><a data-test="link" href="#here">A content link</a></p>
+<p><img data-test="img" src="/wp-includes/images/w-logo-blue.png" alt="WordPress logo" width="80" height="80"></p>
+<p><a data-test="imglink" href="#logo"><img data-test="img2" src="/wp-includes/images/w-logo-blue.png" alt="Linked logo" width="40" height="40"></a></p>
+<div data-test="bgphoto" style="background-image: url(/wp-includes/images/w-logo-blue.png); width: 240px; height: 120px"><span data-test="bgtext">Text on a photo</span></div>
+<p><img data-test="gif" src="/wp-includes/images/spinner-2x.gif" alt="Spinner" width="20" height="20"></p>
+<div data-test="spin" style="animation: ja11yspin 1s infinite linear; width: 10px; height: 10px">.</div>
+<style>@keyframes ja11yspin { to { transform: rotate(360deg); } }</style>
+<ul><li data-test="li">A plain list item with enough words to wrap at a narrow measure when the line width is limited to a small number of characters in the main content area of the page.</li></ul>
+</div>
+<!-- /wp:html -->

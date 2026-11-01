@@ -1,0 +1,23 @@
+{
+	"core": null,
+	"phpVersion": "8.1",
+	"testsEnvironment": false,
+	"plugins": [ "https://downloads.wordpress.org/plugin/wp-super-cache.latest-stable.zip" ],
+	"themes": [
+		"https://downloads.wordpress.org/theme/twentytwentyone.latest-stable.zip",
+		"https://downloads.wordpress.org/theme/astra.latest-stable.zip"
+	],
+	"mappings": {
+		"wp-content/plugins/jalt-accessibility": ".",
+		".htaccess": "./tests/e2e/.htaccess",
+		"wp-content/mu-plugins/e2e-memory.php": "./tests/e2e/mu-memory.php"
+	},
+	"config": {
+		"WP_DEBUG": true,
+		"WP_DEBUG_LOG": true,
+		"WP_DEBUG_DISPLAY": false,
+		"SCRIPT_DEBUG": true,
+		"WP_MEMORY_LIMIT": "128M",
+		"WP_MAX_MEMORY_LIMIT": "128M"
+	}
+}

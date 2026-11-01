@@ -1,0 +1,39 @@
+# Plugin Check (the WordPress.org review tool) on a .distignore'd build,
+# every category, as the plugin is meant for the WordPress.org directory.
+name: Plugin Check
+
+on:
+  push:
+  pull_request:
+  merge_group:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: plugin-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  plugin-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build distributable copy (what users would install)
+        run: |
+          mkdir -p "$RUNNER_TEMP/build/jalt-accessibility"
+          rsync -a --exclude-from=.distignore ./ "$RUNNER_TEMP/build/jalt-accessibility/"
+
+      - uses: wordpress/plugin-check-action@10857da14b6c2246d15402b3e69f777edcf8c12e # v1.1.9
+        with:
+          build-dir: ${{ runner.temp }}/build/jalt-accessibility
+          categories: |
+            general
+            security
+            performance
+            accessibility
+            plugin_repo

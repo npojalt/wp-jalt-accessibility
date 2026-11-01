@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+<ruleset name="JALT Accessibility">
+	<description>WordPress Coding Standards for the JALT Accessibility plugin.</description>
+
+	<file>.</file>
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="parallel" value="8"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+
+	<rule ref="WordPress">
+		<!--
+			Namespaced, one-class-per-file layout: PSR-4 file names are
+			deliberate and the autoloader depends on them.
+		-->
+		<exclude name="WordPress.Files.FileName"/>
+		<!--
+			Files adapted from the Moodle plugin carry the copyright line of
+			every author of the code they came from, one tag each.
+		-->
+		<exclude name="Squiz.Commenting.FileComment.DuplicateCopyrightTag"/>
+	</rule>
+
+	<config name="text_domain" value="jalt-accessibility"/>
+	<config name="minimum_wp_version" value="6.4"/>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="jalt_a11y"/>
+				<element value="JALT\Accessibility"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- PHP compatibility: keep equal to "Requires PHP". -->
+	<config name="testVersion" value="8.1-"/>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<!-- Undefined / unused variables. -->
+	<rule ref="VariableAnalysis"/>
+
+	<!-- Test classes follow the WP test-suite's own Test_* convention. -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<exclude-pattern>tests/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.DB.DirectDatabaseQuery">
+		<exclude-pattern>tests/*</exclude-pattern>
+	</rule>
+	<!-- Tests print failing inputs with var_export() and reset WordPress's settings errors between tests. -->
+	<rule ref="WordPress.PHP.DevelopmentFunctions.error_log_var_export">
+		<exclude-pattern>tests/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.WP.GlobalVariablesOverride.Prohibited">
+		<exclude-pattern>tests/*</exclude-pattern>
+	</rule>
+</ruleset>
