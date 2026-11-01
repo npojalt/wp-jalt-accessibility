@@ -294,9 +294,13 @@ final class Admin {
 		$limits          = isset( $input['limits'] ) ? (string) $input['limits'] : (string) $old['limits'];
 		$out['limits']   = Settings::NONNEGATIVE === $limits ? Settings::NONNEGATIVE : Settings::UNLIMITED;
 
-		// Order: by the submitted numbers, ties in the current order.
+		// Order: by the submitted numbers, ties in the current order. A list is the saved form (add_option sanitises
+		// twice): it is kept, and features it lacks follow in the current order.
 		$current = Settings::ordered_ids();
-		if ( isset( $input['order'] ) && is_array( $input['order'] ) ) {
+		if ( isset( $input['order'] ) && is_array( $input['order'] ) && Profiles::is_list( $input['order'] ) ) {
+			$given   = array_values( array_intersect( array_unique( array_map( 'strval', $input['order'] ) ), $current ) );
+			$current = array_merge( $given, array_values( array_diff( $current, $given ) ) );
+		} elseif ( isset( $input['order'] ) && is_array( $input['order'] ) ) {
 			$rank = array();
 			foreach ( $current as $pos => $id ) {
 				$rank[ $id ] = array( isset( $input['order'][ $id ] ) ? absint( $input['order'][ $id ] ) : 100, $pos );
@@ -306,7 +310,10 @@ final class Admin {
 		$out['order'] = $current;
 
 		$out['disabled'] = (array) $old['disabled'];
-		if ( isset( $input['enabled'] ) && is_array( $input['enabled'] ) ) {
+		if ( ! isset( $input['enabled'] ) && isset( $input['disabled'] ) && is_array( $input['disabled'] ) ) {
+			// The saved form, on add_option's second pass.
+			$out['disabled'] = array_values( array_intersect( array_keys( Registry::all() ), array_map( 'strval', $input['disabled'] ) ) );
+		} elseif ( isset( $input['enabled'] ) && is_array( $input['enabled'] ) ) {
 			$out['disabled'] = array();
 			foreach ( array_keys( Registry::all() ) as $id ) {
 				if ( isset( $input['enabled'][ $id ] ) && '1' !== (string) $input['enabled'][ $id ] ) {
@@ -385,7 +392,8 @@ final class Admin {
 	public static function scheme_error( string $json ): ?string {
 		$bad  = __( 'Site colour schemes: enter a JSON list of {"name", "bg", "text", "link"} with #rrggbb colours.', 'jalt-accessibility' );
 		$list = json_decode( $json, true );
-		if ( ! is_array( $list ) || ! Profiles::is_list( $list ) ) {
+		// '{}' decodes to an empty array, which is a list: only a JSON array is accepted.
+		if ( ! str_starts_with( ltrim( $json ), '[' ) || ! is_array( $list ) || ! Profiles::is_list( $list ) ) {
 			return $bad;
 		}
 		foreach ( $list as $p ) {

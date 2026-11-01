@@ -33,7 +33,8 @@ class Test_Rest extends A11y_TestCase {
 	public function set_up(): void {
 		parent::set_up();
 		global $wp_rest_server;
-		$wp_rest_server = new WP_REST_Server();
+		// The spy server records headers instead of sending them (rest_cookie_check_errors() sends X-WP-Nonce).
+		$wp_rest_server = new Spy_REST_Server();
 		do_action( 'rest_api_init', $wp_rest_server );
 		$this->user  = self::factory()->user->create( array( 'role' => 'subscriber' ) );
 		$this->other = self::factory()->user->create( array( 'role' => 'administrator' ) );

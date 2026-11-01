@@ -57,6 +57,9 @@ class Test_Privacy extends A11y_TestCase {
 	public function test_policy_content(): void {
 		require_once ABSPATH . 'wp-admin/includes/misc.php';
 		require_once ABSPATH . 'wp-admin/includes/class-wp-privacy-policy-content.php';
+		// Core accepts policy text only in the admin, during or after admin_init (where Privacy hooks it).
+		set_current_screen( 'dashboard' );
+		$GLOBALS['wp_actions']['admin_init'] = 1;
 		Privacy::policy_content();
 		$found = false;
 		foreach ( WP_Privacy_Policy_Content::get_suggested_policy_text() as $item ) {

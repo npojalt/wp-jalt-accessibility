@@ -138,8 +138,12 @@ class Test_Styles extends A11y_TestCase {
 		$this->assertStringContainsString( 'color: var(--a11y-text) !important', $authored[0][1] );
 		$this->assertStringContainsString( 'background-color: transparent !important', $authored[0][1] );
 		$this->assertStringContainsString( '.entry-content', $authored[0][0] );
-		// Media, maths and the panel's previews are never recoloured.
+		// Media, maths and the panel's previews are never recoloured. The cover-block overlay rule is the exception:
+		// it targets only the overlay, which no preview contains.
 		foreach ( self::rules( 'html[data-a11y-colour] body :where(' ) as list( $selector ) ) {
+			if ( str_contains( $selector, '.wp-block-cover__background' ) ) {
+				continue;
+			}
 			$this->assertStringContainsString( '.ja11y-sample *', $selector );
 		}
 	}

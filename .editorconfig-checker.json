@@ -1,6 +1,8 @@
 {
 	"SpacesAfterTabs": true,
 	"Exclude": [
-		"bin/install-wp-tests\\.sh$"
+		"bin/install-wp-tests\\.sh$",
+		"^LICENSE$",
+		"^assets/fonts/OFL-[a-z]+\\.txt$"
 	]
 }

@@ -17,6 +17,8 @@ tags = ["pii"]
     '''@(example\.(com|org|net)|[A-Za-z0-9.-]+\.(test|example|invalid|localhost))''',
     '''@wordpress\.org''',
     '''noreply@github\.com''',
+    # gettext's placeholder in the POT header.
+    '''LL@li\.org''',
     # Public authorship credits in file headers and the readme.
     '''adam@wisecat\.net''',
     '''ponlawat_w@outlook\.co\.th''',

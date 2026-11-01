@@ -1,6 +1,6 @@
 /* stylelint-disable declaration-no-important, selector-type-no-unknown, no-descending-specificity, @stylistic/max-line-length --
-   every rule must beat theme and inline styles; mjx-container is a custom element; the rules are ordered by
-   feature; the :where() selector lists are long, so lines wrap at 120 columns. */
+	every rule must beat theme and inline styles; mjx-container is a custom element; the rules are ordered by
+	feature; the :where() selector lists are long, so lines wrap at 120 columns. */
 
 /**
  * Attribute-driven accessibility styles: each rule is keyed on a data-a11y-* attribute that the head script puts
@@ -84,7 +84,7 @@
 }
 
 /* 2. Size: root scaling. --a11y-root is the theme's own root size as a fraction (1% unless a filter says the theme
-   sets, for example, 62.5% on <html>). Fixed inline sizes are rewritten by assets/js/effects.js. */
+	sets, for example, 62.5% on <html>). Fixed inline sizes are rewritten by assets/js/effects.js. */
 html[data-a11y-size] {
 	font-size: calc(var(--a11y-size) * var(--a11y-root, 1%));
 }
@@ -119,16 +119,16 @@ html[data-a11y-size] font[size="7"] {
 }
 
 /* 3. Font: content and the plugin's own panel and read bar; icon fonts, code and maths excluded. .ja11y-sample marks
-   a preview that shows its own font and spacing; .ja11y-ownfont marks a font option's label, which shows its own
-   font but follows the user's spacing like every other label. */
+	a preview that shows its own font and spacing; .ja11y-ownfont marks a font option's label, which shows its own
+	font but follows the user's spacing like every other label. */
 html[data-a11y-font] body :where(*:not(.dashicons, .dashicons-before, [class^="dashicons"], [class*=" dashicons"], .fa, .fas, .far, .fab, [class*="fa-"], [class*="icon"], .genericon, [class*="genericon"], code, pre, kbd, samp, code *, pre *, kbd *, samp *, math, math *, .MathJax, .MathJax *, mjx-container, mjx-container *, .katex, .katex *, .ja11y-sample, .ja11y-sample *, .ja11y-ownfont, .ja11y-ownfont *, .ja11y-guide, .ja11y-guide *, #wpadminbar, #wpadminbar *)) {
 	font-family: var(--a11y-font) !important;
 }
 
 /* 4. Spacing: three independent values in em; maths excluded (it positions glyphs from measured widths), and so
-   are the spacing options' previews (.ja11y-sample), which show their own value. Paragraph spacing follows line
-   height: 1.5 gives 2em, the WCAG 1.4.12 value. The panel follows the line height but not the paragraph spacing,
-   which would only add empty space under its own lines. */
+	are the spacing options' previews (.ja11y-sample), which show their own value. Paragraph spacing follows line
+	height: 1.5 gives 2em, the WCAG 1.4.12 value. The panel follows the line height but not the paragraph spacing,
+	which would only add empty space under its own lines. */
 html[data-a11y-lineheight] body :where(p, li, dd, dt, td, th, blockquote, label, span, a, div):where(:not(math, math *, .MathJax, .MathJax *, mjx-container, mjx-container *, .katex, .katex *, .ja11y-launcher, .ja11y-launcher *, .ja11y-guide, .ja11y-guide *, .ja11y-sample, .ja11y-sample *, #wpadminbar, #wpadminbar *)) {
 	line-height: var(--a11y-lh) !important;
 }
@@ -163,16 +163,16 @@ html[data-a11y-align="justify"] :is(main, #main, .site-main, #primary, .wp-site-
 }
 
 /* 6. Line width: text blocks only. List items count when they are plain (no class) or inside authored content, so
-   navigation and other classed structural lists keep their width. */
+	navigation and other classed structural lists keep their width. */
 html[data-a11y-narrow] :is(main, #main, .site-main, #primary, .wp-site-blocks main, body:not(:has(main, #main, .site-main, #primary, .wp-site-blocks main))) :where(p, blockquote, dd, li:not([class]), :is(.entry-content, .wp-block-post-content, .comment-content, .widget, .wp-block-html) li):where(:not(.ja11y-panel, .ja11y-panel *, .ja11y-launcher, .ja11y-launcher *, .ja11y-readbar, .ja11y-readbar *, .ja11y-guide, .ja11y-guide *, nav *, #wpadminbar, #wpadminbar *)) {
 	max-inline-size: var(--a11y-measure) !important;
 }
 
 /* 7. Colour schemes, only when colours are not forced (Windows High Contrast wins). The scheme's custom properties
-   paint the page, its surfaces, fields, text and links; theme tokens (theme.json presets and the variables of
-   common themes) are repointed by inline rules from src/Stylesheet.php. The panel and the read bar take the scheme
-   too; previews that show their own colours (.ja11y-sample, the swatches and the custom editor's preview) never
-   do, and neither do images, media, icons or maths. */
+	paint the page, its surfaces, fields, text and links; theme tokens (theme.json presets and the variables of
+	common themes) are repointed by inline rules from src/Stylesheet.php. The panel and the read bar take the scheme
+	too; previews that show their own colours (.ja11y-sample, the swatches and the custom editor's preview) never
+	do, and neither do images, media, icons or maths. */
 @media (forced-colors: none) {
 
 	html[data-a11y-colour] {
@@ -245,8 +245,8 @@ html[data-a11y-narrow] :is(main, #main, .site-main, #primary, .wp-site-blocks ma
 }
 
 /* 8. Links: no layout shift; never buttons, the panel or the read bar. "outline" is underline plus outline.
-   "highlight" keeps a dark text colour (#1d2125 on #fff3b0 is 14:1) rather than inheriting, which on a dark surface
-   would be light on light; under a scheme it uses the scheme's own surface and link colours. */
+	"highlight" keeps a dark text colour (#1d2125 on #fff3b0 is 14:1) rather than inheriting, which on a dark surface
+	would be light on light; under a scheme it uses the scheme's own surface and link colours. */
 html[data-a11y-links="underline"] body :where(a:not(.wp-element-button, .wp-block-button__link, .button, .btn, [role="button"])):where(:not(.ja11y-panel, .ja11y-panel *, .ja11y-launcher, .ja11y-launcher *, .ja11y-readbar, .ja11y-readbar *, .ja11y-guide, .ja11y-guide *, #wpadminbar, #wpadminbar *)) {
 	text-decoration: underline 2px !important;
 	text-underline-offset: 0.2em;
@@ -272,12 +272,12 @@ html[data-a11y-colour][data-a11y-links="highlight"] body :where(a:not(.wp-elemen
 }
 
 /* 9. Images. "hide": hidden, with the alt text shown by effects.js in a span right after the image. "dim": faded,
-   full opacity on hover and focus (of the image or of a link around it). Icons, emoji, avatars and the site logo
-   are left alone. "dim" leaves <picture> out: opacity multiplies down the tree, so dimming it as well as its <img>
-   would rest at 0.16. A photo drawn as an inline background image (cards, hero and cover blocks, page builders) is
-   dropped for "hide" and veiled in the page colour for "dim": an inset shadow paints over the background but under
-   the content, so the text on it keeps its contrast, and the veil at 60% gives the same result as opacity 0.4 over
-   the page. Background images set in a stylesheet are not covered. */
+	full opacity on hover and focus (of the image or of a link around it). Icons, emoji, avatars and the site logo
+	are left alone. "dim" leaves <picture> out: opacity multiplies down the tree, so dimming it as well as its <img>
+	would rest at 0.16. A photo drawn as an inline background image (cards, hero and cover blocks, page builders) is
+	dropped for "hide" and veiled in the page colour for "dim": an inset shadow paints over the background but under
+	the content, so the text on it keeps its contrast, and the veil at 60% gives the same result as opacity 0.4 over
+	the page. Background images set in a stylesheet are not covered. */
 html[data-a11y-images="hide"] body :where(img:not(.avatar, .emoji, .wp-smiley, .custom-logo, [class*="icon"]), svg[role="img"]):where(:not(.ja11y-panel, .ja11y-panel *, .ja11y-launcher, .ja11y-launcher *, .ja11y-readbar, .ja11y-readbar *, .ja11y-guide, .ja11y-guide *, #wpadminbar, #wpadminbar *)) {
 	visibility: hidden;
 }
@@ -304,7 +304,7 @@ html[data-a11y-images="dim"] body :where(a:hover, a:focus) :where(img:not(.avata
 }
 
 /* The alt text reaches assistive technology exactly once: the span is display:none unless the image before it is
-   hidden (and so out of the accessibility tree). */
+	hidden (and so out of the accessibility tree). */
 .ja11y-alt {
 	display: none;
 }
@@ -332,7 +332,7 @@ html[data-a11y-images="hide"] body :where(img:not(.avatar, .emoji, .wp-smiley, .
 }
 
 /* 11. Focus ring (two colours, so it shows on any background): "ring" 3px, "thick" 5px. Everywhere, the panel
-   included. */
+	included. */
 html[data-a11y-focus="ring"] :focus-visible {
 	outline: 3px solid #000 !important;
 	outline-offset: 2px !important;
@@ -368,7 +368,7 @@ html[data-a11y-cursor="xlarge"] :where(*:not(input, textarea, select, [contented
 }
 
 /* 12. Motion. The root needs its own rule: the descendant selectors below never match it, and smooth scrolling of
-   the page comes from the root. The panel stops its transitions too. */
+	the page comes from the root. The panel stops its transitions too. */
 html[data-a11y-motion="on"] {
 	scroll-behavior: auto !important;
 }
@@ -384,9 +384,9 @@ html[data-a11y-motion="on"] *::after {
 }
 
 /* 13. Panel. It follows the user: sized in rem so it grows with the text size, in the user's font and spacing
-   (sections 3-4), focus ring, cursor and motion (11-12), and colours (the scheme's custom properties, else its own
-   light colours). Alignment, line width, links, images and the guide never apply to it. Its controls are styled
-   here completely, so theme button and heading styles do not leak in. */
+	(sections 3-4), focus ring, cursor and motion (11-12), and colours (the scheme's custom properties, else its own
+	light colours). Alignment, line width, links, images and the guide never apply to it. Its controls are styled
+	here completely, so theme button and heading styles do not leak in. */
 .ja11y-visually-hidden {
 	position: absolute !important;
 	width: 1px !important;
@@ -587,7 +587,7 @@ html[data-a11y-motion="on"] *::after {
 }
 
 /* Tiles fill as many columns as fit at the user's text size, at least one. No dense packing: a drawer must stay
-   under its tile's row. */
+	under its tile's row. */
 .ja11y-panel .ja11y-grid {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(min(9.5em, 100%), 1fr));
@@ -829,7 +829,7 @@ html[data-a11y-motion="on"] *::after {
 }
 
 /* Keyboard focus: a ring in the panel's text colour, so it shows on every scheme and differs from the
-   accent-coloured selected look. The user's own focus ring (section 11) replaces this one. */
+	accent-coloured selected look. The user's own focus ring (section 11) replaces this one. */
 .ja11y-panel :focus-visible,
 .ja11y-readbar :focus-visible,
 .ja11y-launcher:focus-visible,
@@ -920,7 +920,7 @@ html[data-a11y-motion="on"] *::after {
 }
 
 /* Forced colours replace border colours and backgrounds and drop shadows, which hid the active and chosen looks.
-   System colours are kept, so state uses them: a Highlight border; the line width bar keeps its fill. */
+	System colours are kept, so state uses them: a Highlight border; the line width bar keeps its fill. */
 @media (forced-colors: active) {
 
 	.ja11y-panel .ja11y-tile[data-active],
@@ -939,7 +939,7 @@ html[data-a11y-motion="on"] *::after {
 }
 
 /* 13b. Reading guide overlay (px: it is drawn over the page, not text): never takes pointer events or focus; above
-   the content, below the panel. */
+	the content, below the panel. */
 .ja11y-guide {
 	position: fixed;
 	inset: 0;
@@ -986,7 +986,7 @@ html[data-a11y-motion="on"] *::after {
 }
 
 /* 14. Launcher. Sized and placed in rem so it grows with the user's text size (44px, 80px from the bottom, at
-   100%). z-index 777 keeps it below chat widgets and other docked panels. */
+	100%). z-index 777 keeps it below chat widgets and other docked panels. */
 .ja11y-launcher {
 	position: fixed;
 	inset-block-end: 5rem;
@@ -1043,7 +1043,7 @@ html[data-a11y-motion="on"] *::after {
 }
 
 /* Below 768px the panel is a bottom sheet across the full width: it spans the viewport between its insets, because
-   100vw includes a classic (non-overlay) scrollbar and would put the panel's edge under it. */
+	100vw includes a classic (non-overlay) scrollbar and would put the panel's edge under it. */
 @media (max-width: 767.98px) {
 
 	.ja11y-panel {

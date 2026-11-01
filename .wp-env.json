@@ -2,10 +2,10 @@
 	"core": null,
 	"phpVersion": "8.1",
 	"testsEnvironment": false,
-	"plugins": [ "https://downloads.wordpress.org/plugin/wp-super-cache.latest-stable.zip" ],
+	"plugins": [ "https://downloads.wordpress.org/plugin/wp-super-cache.zip" ],
 	"themes": [
-		"https://downloads.wordpress.org/theme/twentytwentyone.latest-stable.zip",
-		"https://downloads.wordpress.org/theme/astra.latest-stable.zip"
+		"https://downloads.wordpress.org/theme/twentytwentyone.zip",
+		"https://downloads.wordpress.org/theme/astra.zip"
 	],
 	"mappings": {
 		"wp-content/plugins/jalt-accessibility": ".",
