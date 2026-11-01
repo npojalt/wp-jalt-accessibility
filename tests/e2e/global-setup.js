@@ -17,8 +17,12 @@ module.exports = async ( config ) => {
 	await page.goto( '/wp-login.php' );
 	await page.fill( '#user_login', process.env.WP_USERNAME || 'admin' );
 	await page.fill( '#user_pass', process.env.WP_PASSWORD || 'password' );
+	// The auth cookie comes with the login redirect, so wait only for that navigation to commit: the dashboard's
+	// own load can stall on its api.wordpress.org checks.
 	await Promise.all( [
-		page.waitForURL( ( u ) => ! u.pathname.endsWith( 'wp-login.php' ) ),
+		page.waitForURL( ( u ) => ! u.pathname.endsWith( 'wp-login.php' ), {
+			waitUntil: 'commit',
+		} ),
 		page.click( '#wp-submit' ),
 	] );
 	await page.context().storageState( { path: STATE } );
