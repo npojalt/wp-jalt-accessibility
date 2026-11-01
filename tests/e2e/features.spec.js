@@ -96,7 +96,10 @@ test.describe( 'features', () => {
 		expect( await css( page, 'font', 'color' ) ).toBe(
 			'rgb(255, 255, 255)'
 		);
-		expect( await css( page, 'link', 'color' ) ).toBe( 'rgb(255, 255, 0)' );
+		// Themes may animate link colours (Astra: a { transition: all .2s }): wait for the settled value.
+		await expect
+			.poll( () => css( page, 'link', 'color' ) )
+			.toBe( 'rgb(255, 255, 0)' );
 		expect( await css( page, 'img', 'opacity' ) ).toBe( '1' );
 		expect( await css( page, 'bgphoto', 'background-image' ) ).toContain(
 			'w-logo-blue'
