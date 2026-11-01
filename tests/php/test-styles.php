@@ -267,7 +267,7 @@ class Test_Styles extends A11y_TestCase {
 		$this->assertStringStartsWith( 'html[data-a11y-size]{', $css );
 		$this->assertStringContainsString( '--wp--preset--font-size--px-size:calc(20px * var(--a11y-size, 100) / 100);', $css );
 		$this->assertMatchesRegularExpression( '/--wp--preset--font-size--fluid-size:calc\\(clamp\\(18px, \\([0-9.]+ \\* 16px\\) \\+ [^;]*, 22px\\) \\* var\\(--a11y-size, 100\\) \\/ 100\\);/', $css );
-		$this->assertStringNotContainsString( 'rem', $css, 'rem lengths become px, so the root does not scale them again' );
+		$this->assertDoesNotMatchRegularExpression( '/\\d(\\.\\d+)?rem\\b/', $css, 'rem lengths become px, so the root does not scale them again' );
 		// A fluid rem preset scales too (its vw part does not follow the root); a fixed rem one is left to the root.
 		$this->assertMatchesRegularExpression( '/--wp--preset--font-size--rem-fluid:calc\\(clamp\\(\\(1\\.125 \\* 16px\\), [^;]*vw[^;]* \\* var\\(--a11y-size, 100\\) \\/ 100\\);/', $css );
 		$this->assertStringNotContainsString( 'rem-size', $css );
