@@ -294,7 +294,7 @@ class Test_Styles extends A11y_TestCase {
 	 * (links with role="button") stay links rather than filled buttons.
 	 */
 	public function test_menu_and_toc_surfaces(): void {
-		$raised = self::rules( 'html[data-a11y-colour] body :where(.has-background' );
+		$raised = self::rules( 'html[data-a11y-colour] body :where(.has-background, .card, .widget, aside, .sidebar, .widget-area, table,' );
 		$this->assertCount( 1, $raised );
 		foreach ( array( '.mega-sub-menu', '.mega-menu-toggle.mega-menu-open + .max-mega-menu', '#dynamic-toc' ) as $sel ) {
 			$this->assertStringContainsString( $sel, $raised[0][0] );
@@ -318,7 +318,7 @@ class Test_Styles extends A11y_TestCase {
 	 * page container (article, .hentry) inside a raised surface does not paint a page-coloured box.
 	 */
 	public function test_events_calendar(): void {
-		$raised = self::rules( 'html[data-a11y-colour] body :where(.has-background' );
+		$raised = self::rules( 'html[data-a11y-colour] body :where(.has-background, .card, .widget, aside, .sidebar, .widget-area, table,' );
 		$this->assertStringContainsString( '.tribe-events-widget-events-list__event-row', $raised[0][0] );
 		$even = self::rules( '.tribe-events-widget-events-list__event-row:nth-child(even)' );
 		$this->assertCount( 1, $even );
