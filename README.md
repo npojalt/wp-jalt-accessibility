@@ -8,6 +8,40 @@ user-facing documentation is in [readme.txt](readme.txt) (WordPress.org format).
 - WordPress 6.4 or later, PHP 8.1 or later; block and classic themes.
 - Licence: GPL-3.0-or-later ([LICENSE](LICENSE)).
 
+## Installation
+
+There is no release zip yet, so build one from a checkout. The repository is private, so you need access to
+`npojalt/wp-jalt-accessibility`. The plugin has no build step and no runtime dependencies: git, rsync and zip are
+enough, with no Composer or npm.
+
+1. Build the zip:
+
+   ```bash
+   git clone git@github.com:npojalt/wp-jalt-accessibility.git
+   cd wp-jalt-accessibility
+   mkdir -p ../build && rsync -a --exclude-from=.distignore ./ ../build/jalt-accessibility/
+   (cd ../build && zip -qr ../jalt-accessibility.zip jalt-accessibility)
+   ```
+
+   This leaves `jalt-accessibility.zip` beside the checkout, holding only the files the plugin ships (`.distignore`
+   lists everything left out).
+2. In wp-admin, go to **Plugins → Add New Plugin → Upload Plugin**, choose the zip, then **Install Now** and
+   **Activate**. The floating button appears on every front-end page straight away; nothing has to be set up.
+3. If the site has a page cache (WP Super Cache, for example), clear it, so that pages cached before activation pick
+   up the toolbar.
+4. Optional: choose the features, their order, the button's position and the colour schemes under
+   **Settings → JALT Accessibility**.
+
+Without upload access, copy `build/jalt-accessibility/` into `wp-content/plugins/` (over SFTP, for example) and
+activate it on the Plugins screen. Keep the folder name `jalt-accessibility`. A checkout's own folder name works too,
+but a later zip upload would then install a second copy beside it instead of replacing it.
+
+**Updating:** build the zip from the newer commit and upload it the same way. When WordPress asks, choose **Replace
+current with uploaded**. The settings and every visitor's saved preferences are kept.
+
+**Removing:** deactivating keeps everything. Deleting the plugin on the Plugins screen also deletes its settings,
+every user's saved preferences and any fonts uploaded on its settings screen.
+
 ## How it works
 
 | Part | Where |

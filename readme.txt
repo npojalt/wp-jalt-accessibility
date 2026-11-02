@@ -61,7 +61,10 @@ Pages never contain visitor-specific settings: a small script at the top of the 
 
 1. Upload the plugin through Plugins > Add New > Upload Plugin, or copy the jalt-accessibility folder to wp-content/plugins.
 2. Activate it. The floating button appears on every page.
-3. Optional: adjust Settings > JALT Accessibility.
+3. If the site has a page cache, clear it, so that pages cached before activation pick up the toolbar.
+4. Optional: adjust Settings > JALT Accessibility.
+
+To update, upload the newer zip the same way and choose "Replace current with uploaded". Settings and saved preferences are kept.
 
 == Frequently Asked Questions ==
 
