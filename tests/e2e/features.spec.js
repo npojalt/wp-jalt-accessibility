@@ -128,10 +128,18 @@ test.describe( 'features', () => {
 			'mmm-opener': 'rgb(56, 56, 56)',
 			'mmm-link': 'rgba(0, 0, 0, 0)',
 			toc: 'rgb(22, 22, 22)',
+			// The Events Calendar's list widget, striped by the site's own CSS: the stripes become the two
+			// surface tiers, and an event's <article class="hentry"> takes its row's surface.
+			'tec-odd': 'rgb(22, 22, 22)',
+			'tec-even': 'rgb(41, 41, 41)',
+			'tec-article': 'rgba(0, 0, 0, 0)',
 		};
 		for ( const [ id, bg ] of Object.entries( surfaces ) ) {
 			expect( await css( page, id, 'background-color' ), id ).toBe( bg );
 		}
+		expect( await css( page, 'tec-month', 'color' ) ).toBe(
+			'rgb(255, 255, 255)'
+		);
 		for ( const id of [ 'mmm-opener', 'mmm-link', 'toc-link' ] ) {
 			await expect
 				.poll( () => css( page, id, 'color' ), id )

@@ -22,4 +22,7 @@ First version: a WordPress recreation of the Moodle plugin `local_accessibility`
 - Colour schemes reach Max Mega Menu (its bar, sub-menus, mobile menu and toggle, with sub-menu openers kept as
   menu links rather than filled buttons) and the idea-flow theme's table of contents (`#dynamic-toc`), which paint
   fixed colours of their own.
+- Colour schemes reach The Events Calendar (its colour variables, and the list widget's rows, keeping a site's
+  stripes as two surface tiers). A post or event card's `<article>` inside a raised surface no longer paints a
+  page-coloured box within it.
 - Installation instructions in README.md: building the zip from a checkout, installing, updating and removing.

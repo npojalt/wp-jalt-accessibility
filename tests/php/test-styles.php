@@ -314,6 +314,25 @@ class Test_Styles extends A11y_TestCase {
 	}
 
 	/**
+	 * The Events Calendar's list-widget rows take the surface tiers, its colour variables follow the scheme, and a
+	 * page container (article, .hentry) inside a raised surface does not paint a page-coloured box.
+	 */
+	public function test_events_calendar(): void {
+		$raised = self::rules( 'html[data-a11y-colour] body :where(.has-background' );
+		$this->assertStringContainsString( '.tribe-events-widget-events-list__event-row', $raised[0][0] );
+		$even = self::rules( '.tribe-events-widget-events-list__event-row:nth-child(even)' );
+		$this->assertCount( 1, $even );
+		$this->assertStringContainsString( 'var(--a11y-surface2)', $even[0][1] );
+		$nested = self::rules( ':where(article, .hentry, .entry-content, .wp-block-post-content)' );
+		$this->assertCount( 1, $nested );
+		$this->assertStringContainsString( 'background-color: transparent !important', $nested[0][1] );
+		$tokens = Stylesheet::default_tokens();
+		$this->assertSame( 'page', $tokens['--tec-color-background'] );
+		$this->assertSame( 'text', $tokens['--tec-color-text-primary'] );
+		$this->assertSame( 'link', $tokens['--tec-color-accent-primary'] );
+	}
+
+	/**
 	 * Line width reaches text outside <main> (front-page templates) but not the site header, footer or navigation.
 	 */
 	public function test_line_width_scope(): void {

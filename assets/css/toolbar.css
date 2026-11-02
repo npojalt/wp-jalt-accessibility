@@ -202,11 +202,22 @@ html[data-a11y-narrow] body :where(p.has-text-align-center, [style*="text-align:
 	}
 
 	/* Raised surfaces: cards, groups with a background, widgets, tables, code, dropdowns (Max Mega Menu's too, and its
-		open mobile menu), dialogs and tables of contents. */
-	html[data-a11y-colour] body :where(.has-background, .card, .widget, aside, .sidebar, .widget-area, table, td, .wp-block-code, pre, code, kbd, .wp-block-pullquote, .wp-block-details, details, .sub-menu, .children, .wp-block-navigation__submenu-container, .dropdown-menu, .mega-sub-menu, .mega-menu-toggle.mega-menu-open + .max-mega-menu, #dynamic-toc, dialog, [role="dialog"], .modal, .comment-body, fieldset, .wp-block-search__inside-wrapper, .ast-separate-container .ast-article-post, .ast-separate-container .ast-article-single, .one-container .container, .separate-containers .inside-article):where(:not(img, video, picture, svg, canvas, iframe, object, embed, audio, math, math *, .MathJax, .MathJax *, mjx-container, mjx-container *, .ja11y-panel, .ja11y-sample, .ja11y-sample *, .ja11y-swatch, .ja11y-swatch *, .ja11y-preview, .ja11y-preview *, .ja11y-launcher, .ja11y-launcher *, .ja11y-guide, .ja11y-guide *, #wpadminbar, #wpadminbar *)) {
+		open mobile menu), dialogs, tables of contents and The Events Calendar's list-widget rows. */
+	html[data-a11y-colour] body :where(.has-background, .card, .widget, aside, .sidebar, .widget-area, table, td, .wp-block-code, pre, code, kbd, .wp-block-pullquote, .wp-block-details, details, .sub-menu, .children, .wp-block-navigation__submenu-container, .dropdown-menu, .mega-sub-menu, .mega-menu-toggle.mega-menu-open + .max-mega-menu, #dynamic-toc, .tribe-events-widget-events-list__event-row, dialog, [role="dialog"], .modal, .comment-body, fieldset, .wp-block-search__inside-wrapper, .ast-separate-container .ast-article-post, .ast-separate-container .ast-article-single, .one-container .container, .separate-containers .inside-article):where(:not(img, video, picture, svg, canvas, iframe, object, embed, audio, math, math *, .MathJax, .MathJax *, mjx-container, mjx-container *, .ja11y-panel, .ja11y-sample, .ja11y-sample *, .ja11y-swatch, .ja11y-swatch *, .ja11y-preview, .ja11y-preview *, .ja11y-launcher, .ja11y-launcher *, .ja11y-guide, .ja11y-guide *, #wpadminbar, #wpadminbar *)) {
 		background-color: var(--a11y-surface1) !important;
 		color: var(--a11y-text) !important;
 		border-color: var(--a11y-text) !important;
+	}
+
+	/* Page containers inside a raised surface (an event or post card is often an <article class="hentry">) take that
+		surface rather than painting a page-coloured box inside it. */
+	html[data-a11y-colour] body :where(.has-background, .card, .widget, aside, .sidebar, .widget-area, td, .wp-block-details, details, dialog, [role="dialog"], .modal, .comment-body, .tribe-events-widget-events-list__event-row) :where(article, .hentry, .entry-content, .wp-block-post-content):where(:not(.ja11y-panel *, .ja11y-sample, .ja11y-sample *, #wpadminbar *)) {
+		background-color: transparent !important;
+	}
+
+	/* Alternate list-widget rows take the second tier, as sites striping them intend. */
+	html[data-a11y-colour] body :where(.tribe-events-widget-events-list__events > .tribe-events-widget-events-list__event-row:nth-child(even)):where(:not(.ja11y-sample *, #wpadminbar *)) {
+		background-color: var(--a11y-surface2) !important;
 	}
 
 	/* Site header, footer and navigation bars (Max Mega Menu's bar and mobile toggle too), table headers and
