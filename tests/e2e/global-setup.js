@@ -14,17 +14,27 @@ module.exports = async ( config ) => {
 	const baseURL = config.projects[ 0 ].use.baseURL;
 	const browser = await chromium.launch();
 	const page = await browser.newPage( { baseURL } );
+	// Loading the form sets WordPress's test cookie, which the login POST requires.
 	await page.goto( '/wp-login.php' );
-	await page.fill( '#user_login', process.env.WP_USERNAME || 'admin' );
-	await page.fill( '#user_pass', process.env.WP_PASSWORD || 'password' );
-	// The auth cookie comes with the login redirect, so wait only for that navigation to commit: the dashboard's
-	// own load can stall on its api.wordpress.org checks.
-	await Promise.all( [
-		page.waitForURL( ( u ) => ! u.pathname.endsWith( 'wp-login.php' ), {
-			waitUntil: 'commit',
-		} ),
-		page.click( '#wp-submit' ),
-	] );
+	// The auth cookies come with the login's own redirect, so post the form without following it: the dashboard it
+	// redirects to can stall on its api.wordpress.org checks.
+	const login = await page.request.post( '/wp-login.php', {
+		form: {
+			log: process.env.WP_USERNAME || 'admin',
+			pwd: process.env.WP_PASSWORD || 'password',
+			'wp-submit': 'Log In',
+			testcookie: '1',
+		},
+		maxRedirects: 0,
+	} );
+	const cookies = await page.context().cookies();
+	if (
+		login.status() !== 302 ||
+		! cookies.some( ( c ) => c.name.startsWith( 'wordpress_logged_in_' ) )
+	) {
+		await browser.close();
+		throw new Error( 'Login failed: HTTP ' + login.status() );
+	}
 	await page.context().storageState( { path: STATE } );
 
 	// A site where the fixture page was created another way (wp-cli) names it, and the user need not be an editor.
