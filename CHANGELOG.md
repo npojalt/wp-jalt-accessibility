@@ -19,4 +19,7 @@ First version: a WordPress recreation of the Moodle plugin `local_accessibility`
 - Launchers: a floating button, an admin bar item, an "Accessibility button" block, the `[jalt_accessibility]`
   shortcode and menu links to `#jalt-accessibility`; Alt+A.
 - Personal data exporter and eraser, a privacy policy suggestion, and an uninstall routine.
+- Colour schemes reach Max Mega Menu (its bar, sub-menus, mobile menu and toggle, with sub-menu openers kept as
+  menu links rather than filled buttons) and the idea-flow theme's table of contents (`#dynamic-toc`), which paint
+  fixed colours of their own.
 - Installation instructions in README.md: building the zip from a checkout, installing, updating and removing.

@@ -201,15 +201,17 @@ html[data-a11y-narrow] body :where(p.has-text-align-center, [style*="text-align:
 		color: var(--a11y-text) !important;
 	}
 
-	/* Raised surfaces: cards, groups with a background, widgets, tables, code, dropdowns and dialogs. */
-	html[data-a11y-colour] body :where(.has-background, .card, .widget, aside, .sidebar, .widget-area, table, td, .wp-block-code, pre, code, kbd, .wp-block-pullquote, .wp-block-details, details, .sub-menu, .children, .wp-block-navigation__submenu-container, .dropdown-menu, dialog, [role="dialog"], .modal, .comment-body, fieldset, .wp-block-search__inside-wrapper, .ast-separate-container .ast-article-post, .ast-separate-container .ast-article-single, .one-container .container, .separate-containers .inside-article):where(:not(img, video, picture, svg, canvas, iframe, object, embed, audio, math, math *, .MathJax, .MathJax *, mjx-container, mjx-container *, .ja11y-panel, .ja11y-sample, .ja11y-sample *, .ja11y-swatch, .ja11y-swatch *, .ja11y-preview, .ja11y-preview *, .ja11y-launcher, .ja11y-launcher *, .ja11y-guide, .ja11y-guide *, #wpadminbar, #wpadminbar *)) {
+	/* Raised surfaces: cards, groups with a background, widgets, tables, code, dropdowns (Max Mega Menu's too, and its
+		open mobile menu), dialogs and tables of contents. */
+	html[data-a11y-colour] body :where(.has-background, .card, .widget, aside, .sidebar, .widget-area, table, td, .wp-block-code, pre, code, kbd, .wp-block-pullquote, .wp-block-details, details, .sub-menu, .children, .wp-block-navigation__submenu-container, .dropdown-menu, .mega-sub-menu, .mega-menu-toggle.mega-menu-open + .max-mega-menu, #dynamic-toc, dialog, [role="dialog"], .modal, .comment-body, fieldset, .wp-block-search__inside-wrapper, .ast-separate-container .ast-article-post, .ast-separate-container .ast-article-single, .one-container .container, .separate-containers .inside-article):where(:not(img, video, picture, svg, canvas, iframe, object, embed, audio, math, math *, .MathJax, .MathJax *, mjx-container, mjx-container *, .ja11y-panel, .ja11y-sample, .ja11y-sample *, .ja11y-swatch, .ja11y-swatch *, .ja11y-preview, .ja11y-preview *, .ja11y-launcher, .ja11y-launcher *, .ja11y-guide, .ja11y-guide *, #wpadminbar, #wpadminbar *)) {
 		background-color: var(--a11y-surface1) !important;
 		color: var(--a11y-text) !important;
 		border-color: var(--a11y-text) !important;
 	}
 
-	/* Site header, footer and navigation bars, table headers and highlights: the second tier. */
-	html[data-a11y-colour] body :where(.site-header, #masthead, header.wp-block-template-part, .site-footer, #colophon, footer.wp-block-template-part, .main-navigation, .wp-block-navigation__responsive-container.is-menu-open, .main-header-bar, .ast-primary-header-bar, .ast-above-header-bar, .ast-below-header-bar, .site-primary-footer-wrap, .site-below-footer-wrap, .site-above-footer-wrap, .inside-navigation, .main-navigation .inside-navigation, .site-info, th, thead, mark):where(:not(img, video, picture, svg, canvas, iframe, object, embed, audio, math, math *, .MathJax, .MathJax *, mjx-container, mjx-container *, .ja11y-sample, .ja11y-sample *, .ja11y-swatch, .ja11y-swatch *, .ja11y-preview, .ja11y-preview *, .ja11y-launcher, .ja11y-launcher *, .ja11y-guide, .ja11y-guide *, #wpadminbar, #wpadminbar *)) {
+	/* Site header, footer and navigation bars (Max Mega Menu's bar and mobile toggle too), table headers and
+		highlights: the second tier. */
+	html[data-a11y-colour] body :where(.site-header, #masthead, header.wp-block-template-part, .site-footer, #colophon, footer.wp-block-template-part, .main-navigation, .mega-menu-wrap, .mega-menu-toggle, .wp-block-navigation__responsive-container.is-menu-open, .main-header-bar, .ast-primary-header-bar, .ast-above-header-bar, .ast-below-header-bar, .site-primary-footer-wrap, .site-below-footer-wrap, .site-above-footer-wrap, .inside-navigation, .main-navigation .inside-navigation, .site-info, th, thead, mark):where(:not(img, video, picture, svg, canvas, iframe, object, embed, audio, math, math *, .MathJax, .MathJax *, mjx-container, mjx-container *, .ja11y-sample, .ja11y-sample *, .ja11y-swatch, .ja11y-swatch *, .ja11y-preview, .ja11y-preview *, .ja11y-launcher, .ja11y-launcher *, .ja11y-guide, .ja11y-guide *, #wpadminbar, #wpadminbar *)) {
 		background-color: var(--a11y-surface2) !important;
 		color: var(--a11y-text) !important;
 		border-color: var(--a11y-text) !important;
@@ -244,7 +246,7 @@ html[data-a11y-narrow] body :where(p.has-text-align-center, [style*="text-align:
 	/* Buttons, which the link rules leave out: their backgrounds follow the theme tokens to the scheme, so their
 		text must too, or a filled button keeps the theme's white text on the scheme's link colour. Filled: link
 		colour with page-colour text; outline: link-colour text and border. Both pairs keep the scheme's 7:1. */
-	html[data-a11y-colour] body :where(.wp-element-button, .wp-block-button__link, .wp-block-search__button, .wp-block-file__button, .button, .btn, a[role="button"], input:is([type="submit"], [type="button"], [type="reset"])):where(:not(.ja11y-panel, .ja11y-panel *, .ja11y-sample, .ja11y-sample *, .ja11y-swatch, .ja11y-swatch *, .ja11y-preview, .ja11y-preview *, .ja11y-launcher, .ja11y-launcher *, .ja11y-readbar, .ja11y-readbar *, .ja11y-guide, .ja11y-guide *, #wpadminbar, #wpadminbar *)) {
+	html[data-a11y-colour] body :where(.wp-element-button, .wp-block-button__link, .wp-block-search__button, .wp-block-file__button, .button, .btn, a[role="button"]:not(.mega-menu-link), input:is([type="submit"], [type="button"], [type="reset"])):where(:not(.ja11y-panel, .ja11y-panel *, .ja11y-sample, .ja11y-sample *, .ja11y-swatch, .ja11y-swatch *, .ja11y-preview, .ja11y-preview *, .ja11y-launcher, .ja11y-launcher *, .ja11y-readbar, .ja11y-readbar *, .ja11y-guide, .ja11y-guide *, #wpadminbar, #wpadminbar *)) {
 		background-color: var(--a11y-link) !important;
 		background-image: none !important;
 		color: var(--a11y-page) !important;
@@ -257,8 +259,27 @@ html[data-a11y-narrow] body :where(p.has-text-align-center, [style*="text-align:
 		border-color: currentcolor !important;
 	}
 
-	html[data-a11y-colour] body :where(.wp-element-button, .wp-block-button__link, .button, .btn, a[role="button"]) :where(*):where(:not(svg, svg *, img, .ja11y-panel *, .ja11y-sample *, #wpadminbar *)) {
+	html[data-a11y-colour] body :where(.wp-element-button, .wp-block-button__link, .button, .btn, a[role="button"]:not(.mega-menu-link)) :where(*):where(:not(svg, svg *, img, .ja11y-panel *, .ja11y-sample *, #wpadminbar *)) {
 		color: inherit !important;
+	}
+
+	/* Max Mega Menu's links, including those that open a sub-menu (role="button"), are menu links on the scheme's
+		navigation surfaces: link colour, and the scheme's hover surface for hover, focus and an open sub-menu instead
+		of the menu's own backgrounds. The mobile toggle's bars are drawn as backgrounds. */
+	html[data-a11y-colour] body :where(a.mega-menu-link):where(:not(.ja11y-panel *, .ja11y-sample *, #wpadminbar *)) {
+		background-color: transparent !important;
+		background-image: none !important;
+		color: var(--a11y-link) !important;
+	}
+
+	html[data-a11y-colour] body :where(li.mega-menu-item:hover > a.mega-menu-link, li.mega-toggle-on > a.mega-menu-link, a.mega-menu-link:focus-visible):where(:not(.ja11y-panel *, .ja11y-sample *, #wpadminbar *)) {
+		background-color: var(--a11y-hover) !important;
+	}
+
+	html[data-a11y-colour] body .mega-menu-toggle .mega-toggle-animated-inner,
+	html[data-a11y-colour] body .mega-menu-toggle .mega-toggle-animated-inner::before,
+	html[data-a11y-colour] body .mega-menu-toggle .mega-toggle-animated-inner::after {
+		background-color: var(--a11y-text) !important;
 	}
 
 	/* Authored colours lose to the scheme: inline colours and backgrounds (the shorthand too) and legacy

@@ -17,5 +17,8 @@
 <div data-test="spin" style="animation: ja11yspin 1s infinite linear; width: 10px; height: 10px">.</div>
 <style>@keyframes ja11yspin { to { transform: rotate(360deg); } }</style>
 <ul><li data-test="li">A plain list item with enough words to wrap at a narrow measure when the line width is limited to a small number of characters in the main content area of the page.</li></ul>
+<style>#mega-menu-wrap-t { background-color: #0d3c74; } #mega-menu-wrap-t #mega-menu-t > li.mega-menu-item > a.mega-menu-link { background-color: #f8fafc; color: #666666; } #mega-menu-wrap-t ul.mega-sub-menu { background-color: #f8fafc; } #dynamic-toc { background: #f8f8f8; } .toc-list a { color: #1f7cec; }</style>
+<nav data-test="mmm" id="mega-menu-wrap-t" class="mega-menu-wrap"><ul id="mega-menu-t" class="mega-menu max-mega-menu"><li class="mega-menu-item mega-menu-item-has-children mega-toggle-on"><a data-test="mmm-opener" class="mega-menu-link" role="button" tabindex="0" aria-expanded="true">Opens a sub-menu</a><ul data-test="mmm-sub" class="mega-sub-menu"><li class="mega-menu-item"><a data-test="mmm-link" class="mega-menu-link" href="#sub">A sub-menu link</a></li></ul></li></ul></nav>
+<nav data-test="toc" id="dynamic-toc"><ul class="toc-list"><li><a data-test="toc-link" href="#toc">A contents link</a></li></ul></nav>
 </div>
 <!-- /wp:html -->

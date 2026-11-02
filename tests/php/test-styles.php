@@ -290,6 +290,30 @@ class Test_Styles extends A11y_TestCase {
 	}
 
 	/**
+	 * Max Mega Menu and idea-flow's table of contents take the scheme's surfaces, and the menu's sub-menu openers
+	 * (links with role="button") stay links rather than filled buttons.
+	 */
+	public function test_menu_and_toc_surfaces(): void {
+		$raised = self::rules( 'html[data-a11y-colour] body :where(.has-background' );
+		$this->assertCount( 1, $raised );
+		foreach ( array( '.mega-sub-menu', '.mega-menu-toggle.mega-menu-open + .max-mega-menu', '#dynamic-toc' ) as $sel ) {
+			$this->assertStringContainsString( $sel, $raised[0][0] );
+		}
+		$bars = self::rules( 'html[data-a11y-colour] body :where(.site-header' );
+		$this->assertCount( 1, $bars );
+		$this->assertStringContainsString( '.mega-menu-wrap', $bars[0][0] );
+		$filled = self::rules( 'html[data-a11y-colour] body :where(.wp-element-button, .wp-block-button__link, .wp-block-search__button' );
+		$this->assertStringContainsString( 'a[role="button"]:not(.mega-menu-link)', $filled[0][0] );
+		$links = self::rules( 'html[data-a11y-colour] body :where(a.mega-menu-link)' );
+		$this->assertCount( 1, $links );
+		$this->assertStringContainsString( 'background-color: transparent !important', $links[0][1] );
+		$this->assertStringContainsString( 'color: var(--a11y-link) !important', $links[0][1] );
+		$open = self::rules( 'li.mega-toggle-on > a.mega-menu-link' );
+		$this->assertCount( 1, $open );
+		$this->assertStringContainsString( 'var(--a11y-hover)', $open[0][1] );
+	}
+
+	/**
 	 * Line width reaches text outside <main> (front-page templates) but not the site header, footer or navigation.
 	 */
 	public function test_line_width_scope(): void {

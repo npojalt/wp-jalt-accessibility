@@ -119,6 +119,24 @@ test.describe( 'features', () => {
 		expect( await css( page, 'bgphoto', 'background-image' ) ).toContain(
 			'w-logo-blue'
 		);
+		// Max Mega Menu and idea-flow's table of contents paint fixed colours (ID selectors, no !important): the
+		// bar takes surface2, sub-menus and the contents box surface1, an open sub-menu's opener the hover surface,
+		// and the opener (role="button") stays a link, not a filled button.
+		const surfaces = {
+			mmm: 'rgb(41, 41, 41)',
+			'mmm-sub': 'rgb(22, 22, 22)',
+			'mmm-opener': 'rgb(56, 56, 56)',
+			'mmm-link': 'rgba(0, 0, 0, 0)',
+			toc: 'rgb(22, 22, 22)',
+		};
+		for ( const [ id, bg ] of Object.entries( surfaces ) ) {
+			expect( await css( page, id, 'background-color' ), id ).toBe( bg );
+		}
+		for ( const id of [ 'mmm-opener', 'mmm-link', 'toc-link' ] ) {
+			await expect
+				.poll( () => css( page, id, 'color' ), id )
+				.toBe( 'rgb(255, 255, 0)' );
+		}
 		// Every scheme surface keeps 7:1 for the text the plugin recolours: spot-check the panel too.
 		const dialog = page.locator( '#jalt-accessibility-panel' );
 		expect(
