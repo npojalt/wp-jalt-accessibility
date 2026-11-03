@@ -256,8 +256,10 @@ html[data-a11y-narrow] body :where(p.has-text-align-center, [style*="text-align:
 
 	/* Buttons, which the link rules leave out: their backgrounds follow the theme tokens to the scheme, so their
 		text must too, or a filled button keeps the theme's white text on the scheme's link colour. Filled: link
-		colour with page-colour text; outline: link-colour text and border. Both pairs keep the scheme's 7:1. */
-	html[data-a11y-colour] body :where(.wp-element-button, .wp-block-button__link, .wp-block-search__button, .wp-block-file__button, .button, .btn, a[role="button"]:not(.mega-menu-link), input:is([type="submit"], [type="button"], [type="reset"])):where(:not(.ja11y-panel, .ja11y-panel *, .ja11y-sample, .ja11y-sample *, .ja11y-swatch, .ja11y-swatch *, .ja11y-preview, .ja11y-preview *, .ja11y-launcher, .ja11y-launcher *, .ja11y-readbar, .ja11y-readbar *, .ja11y-guide, .ja11y-guide *, #wpadminbar, #wpadminbar *)) {
+		colour with page-colour text; outline: link-colour text and border. Both pairs keep the scheme's 7:1. The
+		Events Calendar's filled buttons are here because its customizer prints a fixed !important background for
+		them, which left the scheme's text on the site's accent colour. */
+	html[data-a11y-colour] body :where(.wp-element-button, .wp-block-button__link, .wp-block-search__button, .wp-block-file__button, .button, .btn, .tribe-common-c-btn, a[role="button"]:not(.mega-menu-link), input:is([type="submit"], [type="button"], [type="reset"])):where(:not(.ja11y-panel, .ja11y-panel *, .ja11y-sample, .ja11y-sample *, .ja11y-swatch, .ja11y-swatch *, .ja11y-preview, .ja11y-preview *, .ja11y-launcher, .ja11y-launcher *, .ja11y-readbar, .ja11y-readbar *, .ja11y-guide, .ja11y-guide *, #wpadminbar, #wpadminbar *)) {
 		background-color: var(--a11y-link) !important;
 		background-image: none !important;
 		color: var(--a11y-page) !important;
@@ -272,6 +274,12 @@ html[data-a11y-narrow] body :where(p.has-text-align-center, [style*="text-align:
 
 	html[data-a11y-colour] body :where(.wp-element-button, .wp-block-button__link, .button, .btn, a[role="button"]:not(.mega-menu-link)) :where(*):where(:not(svg, svg *, img, .ja11y-panel *, .ja11y-sample *, #wpadminbar *)) {
 		color: inherit !important;
+	}
+
+	/* Menu items: a hovered or keyboard-focused item takes the scheme's hover surface, so a theme's fixed light hover
+		background never sits under the scheme's light link colour. */
+	html[data-a11y-colour] body :where(.menu-item > a, .page_item > a, .wp-block-navigation-item__content):where(:hover, :focus-visible):where(:not(.mega-menu-link, .ja11y-panel *, .ja11y-sample *, #wpadminbar *)) {
+		background-color: var(--a11y-hover) !important;
 	}
 
 	/* Max Mega Menu's links, including those that open a sub-menu (role="button"), are menu links on the scheme's
@@ -291,6 +299,13 @@ html[data-a11y-narrow] body :where(p.has-text-align-center, [style*="text-align:
 	html[data-a11y-colour] body .mega-menu-toggle .mega-toggle-animated-inner::before,
 	html[data-a11y-colour] body .mega-menu-toggle .mega-toggle-animated-inner::after {
 		background-color: var(--a11y-text) !important;
+	}
+
+	/* Placeholders in text fields take the scheme's text colour, slightly faded so they still read as hints (a
+		theme's grey placeholder on the scheme's field colour can fall far below 4.5:1). */
+	html[data-a11y-colour] body :where(input, textarea):where(:not(.ja11y-panel *, .ja11y-sample *, #wpadminbar *))::placeholder {
+		color: var(--a11y-text) !important;
+		opacity: 0.8;
 	}
 
 	/* Authored colours lose to the scheme: inline colours and backgrounds (the shorthand too) and legacy
@@ -322,6 +337,17 @@ html[data-a11y-links="highlight"] body :where(a:not(.wp-element-button, .wp-bloc
 	text-underline-offset: 0.2em;
 	background-color: #fff3b0 !important;
 	color: #1d2125 !important;
+}
+
+/* Inside a highlighted link, icons (icon fonts, and SVGs drawn in currentColor) follow the link's text colour, and
+	a current menu item's underline is drawn in it too: themes with a dark or coloured header paint both white, which
+	on the highlight is white on pale yellow. */
+html[data-a11y-links="highlight"] body :where(a:not(.wp-element-button, .wp-block-button__link, .button, .btn, [role="button"]) :is(i, svg, .icon, .dashicons, [class^="icon-"], [class*=" icon-"])):where(:not(.ja11y-panel, .ja11y-panel *, .ja11y-launcher, .ja11y-launcher *, .ja11y-readbar, .ja11y-readbar *, .ja11y-guide, .ja11y-guide *, #wpadminbar, #wpadminbar *)) {
+	color: inherit !important;
+}
+
+html[data-a11y-links="highlight"] body :where(a:not(.wp-element-button, .wp-block-button__link, .button, .btn, [role="button"]):is([aria-current="page"], [aria-current="true"]), .current-menu-item > a, .current_page_item > a):where(:not(.ja11y-panel, .ja11y-panel *, .ja11y-launcher, .ja11y-launcher *, .ja11y-readbar, .ja11y-readbar *, .ja11y-guide, .ja11y-guide *, #wpadminbar, #wpadminbar *)) {
+	border-bottom-color: currentcolor !important;
 }
 
 html[data-a11y-colour][data-a11y-links="highlight"] body :where(a:not(.wp-element-button, .wp-block-button__link, .button, .btn, [role="button"])):where(:not(.ja11y-panel, .ja11y-panel *, .ja11y-launcher, .ja11y-launcher *, .ja11y-readbar, .ja11y-readbar *, .ja11y-guide, .ja11y-guide *, #wpadminbar, #wpadminbar *)) {
@@ -414,14 +440,16 @@ html[data-a11y-focus="thick"] :focus-visible {
 	}
 }
 
-/* 11b. Cursor: "large" 48px, "xlarge" 96px (browsers cap CSS cursors at 128px). Text entry keeps its own cursor. */
+/* 11b. Cursor: "large" 48px, "xlarge" 96px (browsers cap CSS cursors at 128px). Only text entry keeps its own (text)
+	cursor: checkboxes, radios, selects, sliders and buttons get the large one too. (A select's open list is drawn
+	by the operating system, so no CSS cursor reaches it.) */
 html[data-a11y-cursor="large"],
-html[data-a11y-cursor="large"] :where(*:not(input, textarea, select, [contenteditable], input *, textarea *, select *, [contenteditable] *)) {
+html[data-a11y-cursor="large"] :where(*:not(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="button"], [type="submit"], [type="reset"], [type="image"]), textarea, [contenteditable]:not([contenteditable="false"]), [contenteditable]:not([contenteditable="false"]) *)) {
 	cursor: url(../images/cursor.svg) 4 4, auto !important;
 }
 
 html[data-a11y-cursor="xlarge"],
-html[data-a11y-cursor="xlarge"] :where(*:not(input, textarea, select, [contenteditable], input *, textarea *, select *, [contenteditable] *)) {
+html[data-a11y-cursor="xlarge"] :where(*:not(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="button"], [type="submit"], [type="reset"], [type="image"]), textarea, [contenteditable]:not([contenteditable="false"]), [contenteditable]:not([contenteditable="false"]) *)) {
 	cursor: url(../images/cursor-xlarge.svg) 8 8, auto !important;
 }
 

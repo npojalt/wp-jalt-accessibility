@@ -37,6 +37,27 @@ class Test_Features extends A11y_TestCase {
 	}
 
 	/**
+	 * Only features with more than one row of controls open a detail view; line width's single stepper, like every
+	 * short list, opens in a drawer under its tile.
+	 */
+	public function test_kinds(): void {
+		$detail = array( 'size', 'font', 'lineheight', 'letterspacing', 'wordspacing', 'colour' );
+		foreach ( Registry::all() as $id => $f ) {
+			$this->assertSame( in_array( $id, $detail, true ) ? 'detail' : 'drawer', $f->kind(), $id );
+		}
+	}
+
+	/**
+	 * The links option without an enhancement is "Standard", as for the cursor and the focus ring: "Off" read as
+	 * turning links off, and it need not be the site default.
+	 */
+	public function test_standard_labels(): void {
+		foreach ( array( 'links', 'cursor', 'focus' ) as $id ) {
+			$this->assertSame( 'Standard', Registry::get( $id )->value_label( 'off' ), $id );
+		}
+	}
+
+	/**
 	 * Listed values per feature, the first being the default.
 	 *
 	 * @return array<string, array{0: string, 1: string[]}>

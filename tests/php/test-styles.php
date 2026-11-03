@@ -343,4 +343,38 @@ class Test_Styles extends A11y_TestCase {
 			$this->assertStringContainsString( $skip, $rules[0][0] );
 		}
 	}
+
+	/**
+	 * Under a scheme, hovered and focused menu items take the hover surface, The Events Calendar's filled buttons
+	 * are filled buttons, and placeholders take the text colour; a highlighted link's icons and current-item
+	 * underline follow its text; the large cursor applies over every control but text entry.
+	 */
+	public function test_usability_review(): void {
+		$menu = self::rules( ':where(.menu-item > a, .page_item > a, .wp-block-navigation-item__content):where(:hover, :focus-visible)' );
+		$this->assertCount( 1, $menu );
+		$this->assertStringContainsString( 'background-color: var(--a11y-hover) !important', $menu[0][1] );
+		$buttons = self::rules( 'html[data-a11y-colour] body :where(.wp-element-button, .wp-block-button__link, .wp-block-search__button,' );
+		$this->assertStringContainsString( '.tribe-common-c-btn', $buttons[0][0] );
+		$placeholder = self::rules( '::placeholder' );
+		$this->assertCount( 1, $placeholder );
+		$this->assertStringContainsString( 'color: var(--a11y-text) !important', $placeholder[0][1] );
+
+		$icons = self::rules( 'html[data-a11y-links="highlight"] body :where(a:not(.wp-element-button, .wp-block-button__link, .button, .btn, [role="button"]) :is(i, svg' );
+		$this->assertCount( 1, $icons );
+		$this->assertStringContainsString( 'color: inherit !important', $icons[0][1] );
+		$current = self::rules( '.current-menu-item > a' );
+		$current = array_values( array_filter( $current, fn( $r ) => str_contains( $r[0], 'data-a11y-links="highlight"' ) ) );
+		$this->assertCount( 1, $current );
+		$this->assertStringContainsString( 'border-bottom-color: currentcolor !important', $current[0][1] );
+
+		foreach ( array( 'large', 'xlarge' ) as $size ) {
+			$rules = self::rules( 'data-a11y-cursor="' . $size . '"' );
+			$this->assertCount( 1, $rules, $size );
+			// Text entry keeps its cursor; selects, checkboxes, radios and buttons are no longer left out.
+			$this->assertStringContainsString( 'textarea', $rules[0][0] );
+			$this->assertStringContainsString( '[type="checkbox"]', $rules[0][0] );
+			$this->assertStringNotContainsString( 'select', $rules[0][0] );
+			$this->assertStringNotContainsString( '*:not(input,', $rules[0][0] );
+		}
+	}
 }

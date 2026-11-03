@@ -73,7 +73,7 @@ final class Links extends Feature {
 	 */
 	protected function labels(): array {
 		return array(
-			'off'       => __( 'Off', 'jalt-accessibility' ),
+			'off'       => __( 'Standard', 'jalt-accessibility' ),
 			'underline' => __( 'Underlined', 'jalt-accessibility' ),
 			'outline'   => __( 'Underline and outline', 'jalt-accessibility' ),
 			'highlight' => __( 'Highlighted', 'jalt-accessibility' ),

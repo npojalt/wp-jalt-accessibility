@@ -198,4 +198,104 @@ test.describe( 'panel', () => {
 			dialog.getByRole( 'button', { name: 'Spacing, Site default' } )
 		).toBeFocused();
 	} );
+
+	test( 'line width opens in a drawer under its tile, and every stepper starts with Site default', async ( {
+		page,
+	} ) => {
+		await page.goto( fixture() );
+		const dialog = await openPanel( page );
+		await dialog.getByRole( 'button', { name: /^Line width,/ } ).click();
+		const drawer = dialog.locator( '#ja11y-drawer-narrow' );
+		await expect( drawer ).toBeVisible();
+		await expect( dialog.locator( '#ja11y-view-narrow' ) ).toHaveCount( 0 );
+		await expect( page.locator( ':focus' ) ).toHaveId(
+			'ja11y-field-narrow'
+		);
+		await expect(
+			drawer.getByRole( 'group', { name: 'Line width' } )
+		).toBeVisible();
+		expect(
+			await dialog
+				.locator( '.ja11y-stepcontrols' )
+				.evaluateAll( ( nodes ) =>
+					nodes.map( ( n ) => n.firstElementChild.dataset.action )
+				)
+		).toEqual( [
+			'stepdefault',
+			'stepdefault',
+			'stepdefault',
+			'stepdefault',
+			'stepdefault',
+		] );
+	} );
+
+	test( 'a profile replaces the settings and the panel stays open', async ( {
+		page,
+	} ) => {
+		await page.goto( fixture() );
+		const dialog = await openPanel( page );
+		await dialog
+			.getByRole( 'button', { name: 'Cursor, Standard' } )
+			.click();
+		await dialog
+			.getByRole( 'radio', { name: 'Large', exact: true } )
+			.click();
+		await expect( page.locator( 'html' ) ).toHaveAttribute(
+			'data-a11y-cursor',
+			'large'
+		);
+		let prompt = '';
+		page.once( 'dialog', ( d ) => {
+			prompt = d.message();
+			return d.accept();
+		} );
+		const focus = dialog.getByRole( 'button', {
+			name: 'Focus',
+			exact: true,
+		} );
+		await focus.click();
+		await expect( page.locator( 'html' ) ).toHaveAttribute(
+			'data-a11y-narrow',
+			'70'
+		);
+		await expect( page.locator( 'html' ) ).toHaveAttribute(
+			'data-a11y-motion',
+			'on'
+		);
+		await expect( page.locator( 'html' ) ).not.toHaveAttribute(
+			'data-a11y-cursor',
+			/.*/
+		);
+		expect( prompt ).toContain( 'go back to the site default' );
+		await expect( dialog ).toBeVisible();
+		await expect( focus ).toBeFocused();
+	} );
+} );
+
+test.describe( 'device settings', () => {
+	test.use( { reducedMotion: 'reduce' } );
+
+	test( 'Undo resets live and keeps the panel open, even when the click removes the note', async ( {
+		page,
+	} ) => {
+		const clean = watchConsole( page );
+		await page.goto( fixture() );
+		// The first visit saves the device's setting and reloads once.
+		await expect( page.locator( 'html' ) ).toHaveAttribute(
+			'data-a11y-motion',
+			'on'
+		);
+		const dialog = await openPanel( page );
+		await dialog.getByRole( 'button', { name: 'Undo' } ).click();
+		await expect( page.locator( 'html' ) ).not.toHaveAttribute(
+			'data-a11y-motion',
+			/.*/
+		);
+		await expect( dialog ).toBeVisible();
+		await expect( dialog.locator( '.ja11y-devicenote' ) ).toHaveCount( 0 );
+		await expect(
+			dialog.getByRole( 'button', { name: 'Reset All' } )
+		).toBeFocused();
+		clean();
+	} );
 } );

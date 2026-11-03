@@ -79,8 +79,8 @@ abstract class Feature {
 	}
 
 	/**
-	 * How the options are chosen: 'drawer' for a short list under the tile, 'detail' for a view that replaces
-	 * the grid.
+	 * How the options are chosen: 'drawer' for one row of controls (a short list, or a single stepper) under the
+	 * tile, 'detail' for a view that replaces the grid.
 	 *
 	 * @return string
 	 */

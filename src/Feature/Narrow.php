@@ -41,6 +41,15 @@ final class Narrow extends NumericFeature {
 	}
 
 	/**
+	 * A single stepper: it opens in a drawer under its tile, like every other one-row feature.
+	 *
+	 * @return string
+	 */
+	public function kind(): string {
+		return 'drawer';
+	}
+
+	/**
 	 * Icon name of the tile.
 	 *
 	 * @return string

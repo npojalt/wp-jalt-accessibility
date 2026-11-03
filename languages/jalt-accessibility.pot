@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-01T01:43:39+00:00\n"
+"POT-Creation-Date: 2026-11-03T15:14:22+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: jalt-accessibility\n"
@@ -74,7 +74,7 @@ msgid "Site colour schemes"
 msgstr ""
 
 #: src/Admin.php:98
-#: assets/js/toolbar.js:1607
+#: assets/js/toolbar.js:1650
 msgid "Profiles"
 msgstr ""
 
@@ -128,8 +128,8 @@ msgstr ""
 
 #: src/Admin.php:188
 #: src/Feature/Feature.php:182
-#: assets/js/toolbar.js:813
-#: assets/js/toolbar.js:1038
+#: assets/js/toolbar.js:830
+#: assets/js/toolbar.js:1058
 msgid "Site default"
 msgstr ""
 
@@ -173,75 +173,75 @@ msgstr ""
 msgid "Profiles offered as one-click bundles, as a JSON object such as {\"reading\": {\"name\": \"Easy reading\", \"values\": {\"size\": \"150\", \"font\": \"readable\"}}}. Leave empty to use the shipped profiles (Dyslexia, Low vision, Focus, Seizure-safe). Invalid feature values are ignored, and locked features are skipped."
 msgstr ""
 
-#: src/Admin.php:343
+#: src/Admin.php:350
 msgid "Profiles: enter a JSON object of {\"id\": {\"name\": \"...\", \"values\": {\"feature\": \"value\"}}}, or leave it empty."
 msgstr ""
 
 #. translators: 1: feature name, 2: smallest value, 3: largest value
-#: src/Admin.php:368
+#: src/Admin.php:375
 #, php-format
 msgid "%1$s: enter a whole number from %2$d to %3$d, or leave it empty."
 msgstr ""
 
 #. translators: %s: feature name
-#: src/Admin.php:370
+#: src/Admin.php:377
 #, php-format
 msgid "%s: that site default is not available."
 msgstr ""
 
-#: src/Admin.php:386
+#: src/Admin.php:393
 msgid "Site colour schemes: enter a JSON list of {\"name\", \"bg\", \"text\", \"link\"} with #rrggbb colours."
 msgstr ""
 
 #. translators: 1: scheme name, 2: "text" or "link", 3: contrast ratio, 4: surface name
-#: src/Admin.php:411
+#: src/Admin.php:419
 #, php-format
 msgid "%1$s: %2$s is %3$s:1 on the %4$s shade, which is below 7:1."
 msgstr ""
 
-#: src/Admin.php:455
+#: src/Admin.php:463
 msgid "Fonts updated."
 msgstr ""
 
 #. translators: %d: number of files
-#: src/Admin.php:461
+#: src/Admin.php:469
 #, php-format
 msgid "%d file was not accepted: only .woff2, .woff, .ttf and .otf font files named with letters, digits, spaces, dots, hyphens and underscores, up to 20 files."
 msgid_plural "%d files were not accepted: only .woff2, .woff, .ttf and .otf font files named with letters, digits, spaces, dots, hyphens and underscores, up to 20 files."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin.php:474
+#: src/Admin.php:482
 msgid "Uploaded fonts"
 msgstr ""
 
-#: src/Admin.php:475
+#: src/Admin.php:483
 msgid "Font files (.woff2, .woff, .ttf or .otf, up to 20) offered in the panel's Font view as extra fonts. The file name sets the family and face: the part before the first hyphen or underscore is the family name; a rest containing \"Bold\" makes a bold face, otherwise a regular one, and a rest containing \"Italic\" or \"Oblique\" makes it italic. For example, Family-Regular.woff2, Family-Italic.woff2, Family-Bold.woff2 and Family-BoldItalic.woff2 make one font, Family, with all four faces. Names may use only letters, digits, spaces, dots, hyphens and underscores; other files are refused. Check that each font's licence allows serving it on the web. Delete a file to stop offering it."
 msgstr ""
 
-#: src/Admin.php:481
+#: src/Admin.php:489
 msgid "Delete fonts"
 msgstr ""
 
 #. translators: %s: font file name
-#: src/Admin.php:485
+#: src/Admin.php:493
 #, php-format
 msgid "Delete %s"
 msgstr ""
 
-#: src/Admin.php:489
+#: src/Admin.php:497
 msgid "No fonts uploaded."
 msgstr ""
 
-#: src/Admin.php:491
+#: src/Admin.php:499
 msgid "Add font files"
 msgstr ""
 
-#: src/Admin.php:493
+#: src/Admin.php:501
 msgid "Update fonts"
 msgstr ""
 
-#: src/Admin.php:504
+#: src/Admin.php:512
 msgid "Sorry, you are not allowed to manage fonts."
 msgstr ""
 
@@ -305,6 +305,7 @@ msgstr ""
 
 #: src/Feature/Cursor.php:75
 #: src/Feature/Focus.php:75
+#: src/Feature/Links.php:76
 msgid "Standard"
 msgstr ""
 
@@ -377,7 +378,6 @@ msgid "Guide"
 msgstr ""
 
 #: src/Feature/Guide.php:75
-#: src/Feature/Links.php:76
 #: src/Feature/Read.php:74
 msgid "Off"
 msgstr ""
@@ -429,7 +429,7 @@ msgid "hundredths of the text size (180 means a line height of 1.8; under 100 ov
 msgstr ""
 
 #: src/Feature/Links.php:66
-#: assets/js/toolbar.js:1321
+#: assets/js/toolbar.js:1363
 msgid "Links"
 msgstr ""
 
@@ -457,26 +457,26 @@ msgstr ""
 msgid "Stopped"
 msgstr ""
 
-#: src/Feature/Narrow.php:67
+#: src/Feature/Narrow.php:76
 msgid "Line width"
 msgstr ""
 
-#: src/Feature/Narrow.php:76
+#: src/Feature/Narrow.php:85
 msgid "Full width"
 msgstr ""
 
 #. translators: %s: a number of characters per line
-#: src/Feature/Narrow.php:87
-#: assets/js/toolbar.js:303
+#: src/Feature/Narrow.php:96
+#: assets/js/toolbar.js:318
 #, php-format,js-format
 msgid "%s characters"
 msgstr ""
 
-#: src/Feature/Narrow.php:96
+#: src/Feature/Narrow.php:105
 msgid "characters"
 msgstr ""
 
-#: src/Feature/Narrow.php:105
+#: src/Feature/Narrow.php:114
 msgid "characters per line"
 msgstr ""
 
@@ -519,7 +519,7 @@ msgstr ""
 
 #. translators: %s: a percentage of the normal text size, e.g. 150
 #: src/Feature/Size.php:84
-#: assets/js/toolbar.js:298
+#: assets/js/toolbar.js:313
 #, php-format,js-format
 msgid "%s%%"
 msgstr ""
@@ -552,7 +552,7 @@ msgid "Accessibility settings"
 msgstr ""
 
 #: src/Front.php:322
-#: assets/js/toolbar.js:1577
+#: assets/js/toolbar.js:1620
 msgid "Accessibility"
 msgstr ""
 
@@ -585,7 +585,7 @@ msgid "Settings for visitors who are not logged in are kept in this browser only
 msgstr ""
 
 #: src/Rest.php:186
-#: assets/js/toolbar.js:930
+#: assets/js/toolbar.js:973
 msgid "This setting is set by your site administrator."
 msgstr ""
 
@@ -614,171 +614,175 @@ msgid "No speech voice is available in this browser."
 msgstr ""
 
 #. translators: %s: line height, e.g. 1.5
-#: assets/js/toolbar.js:794
+#: assets/js/toolbar.js:811
 #, js-format
 msgid "Line %s"
 msgstr ""
 
 #. translators: %s: letter spacing in em, e.g. 0.12
-#: assets/js/toolbar.js:801
+#: assets/js/toolbar.js:818
 #, js-format
 msgid "Letter %s"
 msgstr ""
 
 #. translators: %s: word spacing in em, e.g. 0.16
-#: assets/js/toolbar.js:807
+#: assets/js/toolbar.js:824
 #, js-format
 msgid "Word %s"
 msgstr ""
 
-#: assets/js/toolbar.js:830
+#: assets/js/toolbar.js:847
 msgid "Controlled by your device"
 msgstr ""
 
-#: assets/js/toolbar.js:918
+#: assets/js/toolbar.js:856
+msgid "locked"
+msgstr ""
+
+#: assets/js/toolbar.js:961
 msgid "All settings"
 msgstr ""
 
-#: assets/js/toolbar.js:984
+#: assets/js/toolbar.js:1027
 msgid "Aa Bb Cc Dd"
 msgstr ""
 
-#: assets/js/toolbar.js:1015
+#: assets/js/toolbar.js:1064
 msgid "Smaller"
 msgstr ""
 
-#: assets/js/toolbar.js:1016
+#: assets/js/toolbar.js:1065
 msgid "Less"
 msgstr ""
 
-#: assets/js/toolbar.js:1032
+#: assets/js/toolbar.js:1081
 msgid "Larger"
 msgstr ""
 
-#: assets/js/toolbar.js:1033
+#: assets/js/toolbar.js:1082
 msgid "More"
 msgstr ""
 
-#: assets/js/toolbar.js:1117
+#: assets/js/toolbar.js:1161
 msgid "Quick picks"
 msgstr ""
 
-#: assets/js/toolbar.js:1131
-#: assets/js/toolbar.js:1163
-#: assets/js/toolbar.js:1202
+#: assets/js/toolbar.js:1175
+#: assets/js/toolbar.js:1207
+#: assets/js/toolbar.js:1244
 msgid "Aa"
 msgstr ""
 
-#: assets/js/toolbar.js:1145
+#: assets/js/toolbar.js:1189
 msgid "The quick brown fox jumps over the lazy dog."
 msgstr ""
 
-#: assets/js/toolbar.js:1265
-#: assets/js/toolbar.js:1310
+#: assets/js/toolbar.js:1307
+#: assets/js/toolbar.js:1352
 msgid "Custom colours"
 msgstr ""
 
-#: assets/js/toolbar.js:1288
+#: assets/js/toolbar.js:1330
 msgid "a link"
 msgstr ""
 
-#: assets/js/toolbar.js:1291
+#: assets/js/toolbar.js:1333
 msgid "Sample text with"
 msgstr ""
 
-#: assets/js/toolbar.js:1305
+#: assets/js/toolbar.js:1347
 msgid "Apply"
 msgstr ""
 
-#: assets/js/toolbar.js:1313
+#: assets/js/toolbar.js:1355
 msgid "Background"
 msgstr ""
 
-#: assets/js/toolbar.js:1317
+#: assets/js/toolbar.js:1359
 msgid "Text"
 msgstr ""
 
-#: assets/js/toolbar.js:1329
+#: assets/js/toolbar.js:1371
 msgid "Use my exact colours"
 msgstr ""
 
-#: assets/js/toolbar.js:1339
+#: assets/js/toolbar.js:1381
 msgid "Cancel"
 msgstr ""
 
 #. translators: %s: contrast ratio, e.g. 1.05
-#: assets/js/toolbar.js:1394
+#: assets/js/toolbar.js:1436
 #, js-format
 msgid "These colours are almost invisible together (%s:1). Choose colours further apart."
 msgstr ""
 
 #. translators: 1: contrast ratio of the text, 2: contrast ratio of links
-#: assets/js/toolbar.js:1407
+#: assets/js/toolbar.js:1449
 #, js-format
 msgid "Text %1$s:1 · Links %2$s:1"
 msgstr ""
 
 #. translators: %s: the adjusted background, text and link colours
-#: assets/js/toolbar.js:1416
+#: assets/js/toolbar.js:1458
 #, js-format
 msgid "Adjusted to reach 7:1: %s"
 msgstr ""
 
 #. translators: 1: contrast ratio of the text, 2: contrast ratio of links
-#: assets/js/toolbar.js:1425
+#: assets/js/toolbar.js:1467
 #, js-format
 msgid "Text %1$s:1, links %2$s:1: below the 7:1 recommended for readability. Your exact colours will be used."
 msgstr ""
 
 #. translators: %s: name of a setting
-#: assets/js/toolbar.js:1477
-#: assets/js/toolbar.js:1695
-#: assets/js/toolbar.js:1933
+#: assets/js/toolbar.js:1520
+#: assets/js/toolbar.js:1738
+#: assets/js/toolbar.js:1990
 #, js-format
 msgid "Your change to %s could not be saved."
 msgstr ""
 
 #. translators: 1: name of a setting, 2: its new value
-#: assets/js/toolbar.js:1514
-#: assets/js/toolbar.js:1719
+#: assets/js/toolbar.js:1557
+#: assets/js/toolbar.js:1762
 #, js-format
 msgid "%1$s: %2$s"
 msgstr ""
 
-#: assets/js/toolbar.js:1583
-#: assets/js/toolbar.js:1937
+#: assets/js/toolbar.js:1626
+#: assets/js/toolbar.js:1994
 msgid "Reset All"
 msgstr ""
 
-#: assets/js/toolbar.js:1591
+#: assets/js/toolbar.js:1634
 msgid "Close accessibility settings"
 msgstr ""
 
-#: assets/js/toolbar.js:1625
+#: assets/js/toolbar.js:1668
 msgid "Undo"
 msgstr ""
 
-#: assets/js/toolbar.js:1629
+#: assets/js/toolbar.js:1672
 msgid "Started from your device settings."
 msgstr ""
 
 #. translators: 1: what was typed, 2: name of a setting, 3: smallest value, 4: largest value
-#: assets/js/toolbar.js:1857
+#: assets/js/toolbar.js:1900
 #, js-format
 msgid "%1$s was not applied to %2$s: enter a number from %3$s to %4$s."
 msgstr ""
 
-#: assets/js/toolbar.js:1901
-msgid "Replace your current settings with this profile?"
+#: assets/js/toolbar.js:1946
+msgid "Replace all your settings with this profile? Settings the profile does not include go back to the site default."
 msgstr ""
 
 #. translators: %s: name of a profile
-#: assets/js/toolbar.js:1917
+#: assets/js/toolbar.js:1968
 #, js-format
 msgid "Profile applied: %s"
 msgstr ""
 
-#: assets/js/toolbar.js:1953
+#: assets/js/toolbar.js:2011
 msgid "All settings are back to the site defaults."
 msgstr ""
 

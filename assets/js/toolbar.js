@@ -575,9 +575,11 @@
 		place( drawer, tile );
 		drawer.hidden = false;
 		tile.setAttribute( 'aria-expanded', 'true' );
+		// A stepper drawer (line width) has no options: its value field takes focus.
 		const target =
 			drawer.querySelector( OPTION + '[tabindex="0"]' ) ||
-			drawer.querySelector( OPTION );
+			drawer.querySelector( OPTION ) ||
+			drawer.querySelector( '.ja11y-stepvalue' );
 		if ( target ) {
 			target.focus();
 		}
@@ -909,9 +911,17 @@
 		return node;
 	};
 
+	/**
+	 * One drawer under its tile: a short list of options, or a numeric feature's single stepper (line width),
+	 * named by the drawer's label.
+	 *
+	 * @param {Object} t The tile.
+	 * @return {HTMLElement} The drawer.
+	 */
 	const drawer = ( t ) => {
 		const id = t.members[ 0 ];
 		const locked = F[ id ].locked;
+		const labelId = 'ja11y-drawer-' + t.id + '-label';
 		return el(
 			'div',
 			{
@@ -923,16 +933,18 @@
 			[
 				el( 'p', {
 					className: 'ja11y-grouplabel',
-					id: 'ja11y-drawer-' + t.id + '-label',
+					id: labelId,
 					text: t.label,
 				} ),
-				radiogroup(
-					'ja11y-drawer-' + t.id + '-label',
-					locked,
-					F[ id ].options.map( ( o ) =>
-						option( id, o, null, locked )
-					)
-				),
+				F[ id ].stepper
+					? stepper( id, locked, labelId )
+					: radiogroup(
+							labelId,
+							locked,
+							F[ id ].options.map( ( o ) =>
+								option( id, o, null, locked )
+							)
+						),
 			]
 		);
 	};
@@ -1038,7 +1050,13 @@
 							id,
 							text: F[ feature ].label,
 						} ),
+				// Site default comes first, as the default does in every list.
 				el( 'div', { className: 'ja11y-stepcontrols' }, [
+					button(
+						'stepdefault',
+						'undo',
+						__( 'Site default', 'jalt-accessibility' )
+					),
 					button(
 						'stepdown',
 						'minus',
@@ -1062,11 +1080,6 @@
 						isSize
 							? __( 'Larger', 'jalt-accessibility' )
 							: __( 'More', 'jalt-accessibility' )
-					),
-					button(
-						'stepdefault',
-						'undo',
-						__( 'Site default', 'jalt-accessibility' )
 					),
 				] ),
 				preview,
@@ -1205,8 +1218,6 @@
 			t.members.forEach( ( f ) =>
 				section.append( stepper( f, locked, null ) )
 			);
-		} else if ( t.id === 'narrow' ) {
-			section.append( stepper( 'narrow', locked, titleId ) );
 		} else if ( t.id === 'colour' ) {
 			colourView( section, titleId, locked );
 		} else {
@@ -1911,7 +1922,9 @@
 		!! F[ feature ] && ! F[ feature ].locked;
 
 	/**
-	 * Apply a profile: confirm if the user has changed anything they could change, then choose every value.
+	 * Apply a profile. It replaces the user's settings: every feature the user can change takes the profile's
+	 * value, or the site default when the profile leaves it out (a saved custom scheme stays saved, for later).
+	 * Confirm first if the user has changed anything they could change.
 	 *
 	 * @param {HTMLElement} button
 	 */
@@ -1931,15 +1944,21 @@
 			// eslint-disable-next-line no-alert
 			! window.confirm(
 				__(
-					'Replace your current settings with this profile?',
+					'Replace all your settings with this profile? Settings the profile does not include go back to the site default.',
 					'jalt-accessibility'
 				)
 			)
 		) {
 			return;
 		}
-		for ( const [ feature, value ] of Object.entries( profile.values ) ) {
-			if ( isChangeable( feature ) ) {
+		for ( const feature of Object.keys( F ) ) {
+			const value = Object.prototype.hasOwnProperty.call(
+				profile.values,
+				feature
+			)
+				? profile.values[ feature ]
+				: F[ feature ].site;
+			if ( isChangeable( feature ) && state[ feature ] !== value ) {
 				await choose( feature, value );
 			}
 		}
@@ -1954,6 +1973,8 @@
 
 	/**
 	 * Reset everything to the site defaults.
+	 *
+	 * @return {Promise<boolean>} Whether the reset was saved.
 	 */
 	const resetAll = async () => {
 		// The defaults show at once, as every change does; the old values come back if the reset is refused.
@@ -1973,7 +1994,7 @@
 					__( 'Reset All', 'jalt-accessibility' )
 				)
 			);
-			return;
+			return false;
 		}
 		Object.keys( F ).forEach( ( f ) => {
 			if ( state[ f ] === F[ f ].site ) {
@@ -1992,6 +2013,24 @@
 				'jalt-accessibility'
 			)
 		);
+		return true;
+	};
+
+	/**
+	 * Undo the settings taken from the device on a first visit: a reset, applied live like every other choice so
+	 * the panel stays open; the note goes and focus moves to Reset All.
+	 */
+	const undoDevice = async () => {
+		if ( await resetAll() ) {
+			const note = panel.querySelector( '.ja11y-devicenote' );
+			if ( note ) {
+				note.remove();
+			}
+			const resetButton = panel.querySelector( '[data-action="reset"]' );
+			if ( resetButton ) {
+				resetButton.focus();
+			}
+		}
 	};
 
 	/* ---------------------------------------------------------------- Opening and closing */
@@ -2166,7 +2205,7 @@
 			} else if ( e.target.closest( '[data-action="reset"]' ) ) {
 				resetAll();
 			} else if ( e.target.closest( '[data-action="undodevice"]' ) ) {
-				reset().then( () => window.location.reload() );
+				undoDevice();
 			}
 		} );
 
@@ -2431,7 +2470,9 @@
 				}
 				return;
 			}
-			if ( ! panel.hidden && ! panel.contains( e.target ) ) {
+			// The event's path is fixed at dispatch: a control the panel removed while handling this click (the
+			// device note's Undo) is no longer in the panel by now, but the click was still inside it.
+			if ( ! panel.hidden && ! e.composedPath().includes( panel ) ) {
 				close( false );
 			}
 		} );

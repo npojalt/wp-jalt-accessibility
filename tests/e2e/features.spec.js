@@ -235,4 +235,48 @@ test.describe( 'features', () => {
 			)
 		).not.toMatch( /ch$/ );
 	} );
+
+	test( 'the large cursor shows over every control but text entry', async ( {
+		page,
+	} ) => {
+		await page.goto( fixture() );
+		await choose( page, 'Cursor', 'Large' );
+		const cursors = await page.evaluate( () => {
+			const box = document.createElement( 'p' );
+			box.innerHTML =
+				'<input type="checkbox" id="t-check"> <input type="radio" id="t-radio">' +
+				' <select id="t-select"><option>A</option></select> <button type="button" id="t-button">B</button>' +
+				' <input type="text" id="t-text"> <textarea id="t-area"></textarea>';
+			document.body.append( box );
+			return Object.fromEntries(
+				[ ...box.querySelectorAll( '[id]' ) ].map( ( el ) => [
+					el.id,
+					window.getComputedStyle( el ).cursor,
+				] )
+			);
+		} );
+		for ( const id of [ 't-check', 't-radio', 't-select', 't-button' ] ) {
+			expect( cursors[ id ], id ).toContain( 'cursor.svg' );
+		}
+		for ( const id of [ 't-text', 't-area' ] ) {
+			expect( cursors[ id ], id ).not.toContain( 'cursor.svg' );
+		}
+	} );
+
+	test( 'icons inside a highlighted link follow its text colour', async ( {
+		page,
+	} ) => {
+		await page.goto( fixture() );
+		await choose( page, 'Links', 'Highlighted' );
+		const colour = await page.evaluate( () => {
+			const p = document.createElement( 'p' );
+			p.innerHTML =
+				'<a href="#"><i class="icon" id="t-icon" style="color: #fff">*</i> Bell</a>';
+			document.body.append( p );
+			return window.getComputedStyle(
+				document.getElementById( 't-icon' )
+			).color;
+		} );
+		expect( colour ).toBe( 'rgb(29, 33, 37)' );
+	} );
 } );

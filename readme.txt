@@ -15,11 +15,11 @@ An accessibility toolbar: every visitor can adjust text size, fonts, spacing, co
 JALT Accessibility adds a toolbar that lets every visitor change how the site looks and reads for them. Settings apply across the whole site, are kept between visits, and show at once, with no page reload. It is one plugin with every feature built in, and it works with block and classic themes. It changes the front end only: never wp-admin or the block editor.
 
 * A panel with one tile per setting. Each tile states its current setting in words, for example "Font, OpenDyslexic Alta". Open it with the floating button, the admin bar, a menu link, a block or shortcode, or Alt+A.
-* Every option is shown and can be chosen directly, each with an icon or a preview and a label. Short lists open in a drawer under the tile; text size, font, spacing, line width and colours open a detail view. Arrow keys move between options and Enter or Space chooses one.
-* Text size, line height, letter spacing, word spacing and line width have no fixed list of values: each has − and + buttons (hold one to keep stepping), a field where you can type a number and press Enter, and a Site default button.
+* Every option is shown and can be chosen directly, each with an icon or a preview and a label. Short lists and line width open in a drawer under the tile; text size, font, spacing and colours open a detail view. The site default always comes first. Arrow keys move between options and Enter or Space chooses one. Every choice applies at once and the panel stays open, so you can try settings one after another.
+* Text size, line height, letter spacing, word spacing and line width have no fixed list of values: each has a Site default button, − and + buttons (hold one to keep stepping) and a field where you can type a number and press Enter.
 * The panel follows your own text size, font, spacing, colours, focus ring, cursor and motion setting, so it stays readable. Alignment, line width, link and image options and the reading guide never apply to the panel.
-* Profiles: one-click bundles of settings (Dyslexia, Low vision, Focus, Seizure-safe), and your own.
-* On a first visit, the device's reduced-motion and more-contrast preferences are adopted.
+* Profiles: one-click bundles of settings (Dyslexia, Low vision, Focus, Seizure-safe), and your own. A profile replaces your settings: anything it does not set goes back to the site default.
+* On a first visit, the device's reduced-motion and more-contrast preferences are adopted; Undo puts everything back to the site defaults.
 
 = Settings =
 
@@ -29,14 +29,14 @@ JALT Accessibility adds a toolbar that lets every visitor change how the site lo
 * **Alignment**: site default, left, centre, right, justified (page text, not the site header, footer or navigation).
 * **Colours**: site default, High contrast, Yellow on black, Black on white, Cream, Dark, the site's own schemes, and Custom (your own background, text and link colours, adjusted to a 7:1 contrast ratio on every surface unless you keep your exact colours).
 * **Line width**: full width, or any width from 1 to 300 characters.
-* **Links**: off, underlined, underline and outline, highlighted.
+* **Links**: standard, underlined, underline and outline, highlighted. Icons in a highlighted link take its text colour.
 * **Images**: shown, dimmed, or hidden with their alt text shown; this includes photos drawn as inline background images, such as cover and hero blocks and page-builder cards.
 * **Guide**: reading ruler or reading mask, following the pointer.
 * **Motion**: stopped: animations, transitions and smooth scrolling stop, animated GIFs freeze and playing video pauses.
 * **Read**: a read-aloud bar using the browser's own voices.
 * **Saturation**: normal, low, greyscale, high.
 * **Focus ring**: standard, strong, extra thick.
-* **Cursor**: standard, large, extra large.
+* **Cursor**: standard, large, extra large; over every control (buttons, checkboxes, radios, selects, sliders) but text entry, which keeps its text cursor.
 
 = For administrators =
 
