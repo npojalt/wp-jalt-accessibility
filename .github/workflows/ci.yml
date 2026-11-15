@@ -166,7 +166,7 @@ jobs:
           )
           "$RUNNER_TEMP/editorconfig-checker"
       - name: Spelling
-        uses: crate-ci/typos@4c8b7f51ca60df14e3c5ca82770dfbbe6c3dae85 # v1.52.0
+        uses: crate-ci/typos@276087d9a4f06398b3e04825487805e2d7375888 # v1.52.2
       - name: ShellCheck bin/ (vendored install-wp-tests.sh excluded)
         run: find bin -name '*.sh' ! -name install-wp-tests.sh -print0 | xargs -0 -r shellcheck
 
