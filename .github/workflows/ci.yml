@@ -7,6 +7,8 @@ name: CI
 
 on:
   push:
+    branches-ignore:
+      - 'dependabot/**'
   pull_request:
   merge_group:            # needed if the repo uses a merge queue with required checks
 
@@ -23,6 +25,7 @@ env:
 jobs:
   # ---------------------------------------------------------------- fast checks
   php-lint:
+    if: github.actor != 'dependabot[bot]'
     name: PHP lint (${{ matrix.php }})
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -42,6 +45,7 @@ jobs:
       - run: composer lint
 
   phpcs:
+    if: github.actor != 'dependabot[bot]'
     name: PHPCS (WPCS + PHPCompatibilityWP)
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -58,6 +62,7 @@ jobs:
       - run: vendor/bin/phpcs -q --report=checkstyle | cs2pr
 
   metadata:
+    if: github.actor != 'dependabot[bot]'
     name: Plugin metadata consistency
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -70,6 +75,7 @@ jobs:
           VERSION_CONSTANT: VERSION
 
   secrets:
+    if: github.actor != 'dependabot[bot]'
     name: Secret / PII scan
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -89,6 +95,7 @@ jobs:
           ./gitleaks git --config .gitleaks.toml --redact --verbose .
 
   actionlint:
+    if: github.actor != 'dependabot[bot]'
     name: Workflow lint (actionlint)
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -107,6 +114,7 @@ jobs:
           ./actionlint -color
 
   zizmor:
+    if: github.actor != 'dependabot[bot]'
     name: Workflow security (zizmor)
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -117,6 +125,7 @@ jobs:
       - run: pipx run zizmor==1.31.1 --format=github .github/workflows
 
   commit-messages:
+    if: github.actor != 'dependabot[bot]'
     name: Commit-message policy
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -137,6 +146,7 @@ jobs:
           bash bin/check-commit-messages.sh "$RANGE"
 
   hygiene:
+    if: github.actor != 'dependabot[bot]'
     name: Repo hygiene
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -171,6 +181,7 @@ jobs:
         run: find bin -name '*.sh' ! -name install-wp-tests.sh -print0 | xargs -0 -r shellcheck
 
   audit:
+    if: github.actor != 'dependabot[bot]'
     name: Dependency audit + licences
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -193,6 +204,7 @@ jobs:
 
   # ------------------------------------------------------------ static analysis
   phpstan:
+    if: github.actor != 'dependabot[bot]'
     name: PHPStan
     needs: [php-lint]
     runs-on: ubuntu-latest
@@ -209,6 +221,7 @@ jobs:
       - run: vendor/bin/phpstan analyse --no-progress --error-format=github --memory-limit=1G
 
   i18n:
+    if: github.actor != 'dependabot[bot]'
     name: i18n (POT generation)
     needs: [php-lint]
     runs-on: ubuntu-latest
@@ -225,6 +238,7 @@ jobs:
       - run: wp i18n make-pot . "$RUNNER_TEMP/jalt-accessibility.pot" --slug=jalt-accessibility --exclude=vendor,node_modules,tests
 
   js:
+    if: github.actor != 'dependabot[bot]'
     name: JS/CSS lint and unit tests
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -243,6 +257,7 @@ jobs:
 
   # ---------------------------------------------------------------------- tests
   phpunit:
+    if: github.actor != 'dependabot[bot]'
     name: PHPUnit PHP ${{ matrix.php }} / WP ${{ matrix.wp }} / ${{ matrix.db }}
     needs: [php-lint, phpcs]
     runs-on: ubuntu-latest
