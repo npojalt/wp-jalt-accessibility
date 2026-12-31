@@ -20,6 +20,6 @@
 		"@axe-core/playwright": "^4.14.1",
 		"@playwright/test": "1.66.1",
 		"@wordpress/env": "^12.4.1",
-		"@wordpress/scripts": "^37.2.0"
+		"@wordpress/scripts": "^38.0.1"
 	}
 }
